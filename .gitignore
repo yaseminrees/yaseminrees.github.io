@@ -1,0 +1,20 @@
+# working material — not part of the published site
+portfolio-originals/
+index-previous.html
+
+# personal notes and drafts
+TODO.md
+sop-context.md
+sop-structure.md
+ee1-outline.md
+maxmsp-outline.md
+technical-statement-outline.md
+
+# unused assets
+images/ee1.png
+images/patch-randomizer.png
+
+# tooling and OS cruft
+.claude/
+.DS_Store
+**/.DS_Store

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img"
+  aria-label="Video and pixel detection: a video frame is reduced to 320 by 240, adjusted with image controls, and two sweeping lines each select one column of 240 luminosity values.">
+<style>
+  .f{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+  .t{font-size:20px;fill:#000}
+  .s{font-size:16px;fill:#000}
+  .lb{font-size:18px;fill:#000}
+  .ar{stroke:#000;stroke-width:2.6;fill:none;marker-end:url(#a)}
+</style>
+<defs>
+  <marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+  </marker>
+</defs>
+<rect width="1200" height="620" fill="#f6f6f6"/>
+<g class="f">
+  <rect x="30" y="58" width="170" height="64" fill="#96c0ff"/>
+  <text class="t" x="115" y="97" text-anchor="middle">Video file</text>
+  <path class="ar" d="M 206 90 H 256"/>
+  <rect x="262" y="58" width="170" height="64" fill="#fba3a3"/>
+  <text class="t" x="347" y="97" text-anchor="middle">320 &#215; 240</text>
+  <path class="ar" d="M 438 90 H 488"/>
+  <rect x="494" y="24" width="250" height="140" fill="#fba3a3"/>
+  <text class="t" x="619" y="58" text-anchor="middle">Image controls</text>
+  <text class="s" x="619" y="88" text-anchor="middle">slide &#183; brightness &#183; contrast</text>
+  <text class="s" x="619" y="112" text-anchor="middle">saturation &#183; invert</text>
+  <text class="s" x="619" y="140" text-anchor="middle">jit.slide &#183; jit.brcosa &#183; jit.gen</text>
+  <path class="ar" d="M 750 90 H 800"/>
+  <rect x="806" y="28" width="300" height="124" fill="#e0e0e0"/>
+  <rect x="892" y="28" width="8" height="124" fill="#96c0ff"/>
+  <rect x="1022" y="28" width="8" height="124" fill="#fba3a3"/>
+  <text class="s" x="896" y="176" text-anchor="middle">blue line</text>
+  <text class="s" x="1026" y="176" text-anchor="middle">red line</text>
+  <text class="s" x="806" y="200" text-anchor="start">Two lines sweep the image at random.</text>
+  <text class="s" x="806" y="222" text-anchor="start">Sweep speed is a hand control.</text>
+  <text class="lb" x="30" y="262" text-anchor="start">Inside p video-randomizer &#8212; one of these per line</text>
+  <rect x="30" y="282" width="150" height="64" fill="#fba3a3"/>
+  <text class="t" x="105" y="321" text-anchor="middle">rand~ 1</text>
+  <path class="ar" d="M 186 314 H 214"/>
+  <rect x="218" y="282" width="200" height="64" fill="#fba3a3"/>
+  <text class="t" x="318" y="321" text-anchor="middle">snapshot~ 100</text>
+  <path class="ar" d="M 424 314 H 452"/>
+  <rect x="456" y="282" width="236" height="64" fill="#fba3a3"/>
+  <text class="t" x="574" y="321" text-anchor="middle">scale 0. 1. 0 319</text>
+  <path class="ar" d="M 698 314 H 726"/>
+  <rect x="730" y="282" width="160" height="64" fill="#fba3a3"/>
+  <text class="t" x="810" y="321" text-anchor="middle">offset $1</text>
+  <path class="ar" d="M 810 346 V 374 H 175 V 396"/>
+  <rect x="30" y="400" width="290" height="64" fill="#fba3a3"/>
+  <text class="t" x="175" y="439" text-anchor="middle">jit.submatrix @dim 1 240</text>
+  <path class="ar" d="M 326 432 H 354"/>
+  <rect x="358" y="400" width="200" height="64" fill="#fba3a3"/>
+  <text class="t" x="458" y="439" text-anchor="middle">jit.rgb2luma</text>
+  <path class="ar" d="M 564 432 H 592"/>
+  <ellipse cx="760" cy="432" rx="162" ry="52" fill="#fff0b9"/>
+  <text class="t" x="760" y="430" text-anchor="middle">one column of pixels</text>
+  <text class="s" x="760" y="456" text-anchor="middle">240 luminosity values, 0&#8211;254</text>
+  <text class="s" x="30" y="548" text-anchor="start">The frame is 240 pixels tall, so every column hands downstream exactly 240 numbers.</text>
+  <text class="s" x="30" y="574" text-anchor="start">Nothing else is played by hand &#8212; the image is the score.</text>
+
+</g>
+</svg>

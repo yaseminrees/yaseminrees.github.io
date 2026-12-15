@@ -1,0 +1,2037 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yasemin Rees</title>
+<style>:root{--bg:#ffffff;
+  --ink:#000000;
+  --muted:#8a8783;
+  --rule:#dedbd7;
+  --tile:#e6e3df;
+  --pad:28px;
+  --rail:320px;
+  --measure:720px;
+  --accent:#e8b500;   /* hover yellow */
+  --text:330px;}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);
+  font:400 13.5px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  letter-spacing:.01em}
+a{color:inherit;text-decoration:none}
+[hidden]{display:none!important}
+img{max-width:100%}
+/* ---------- page: sticky rail + content ---------- */
+.page{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);column-gap:var(--pad);
+  padding:var(--pad);max-width:1760px}
+.rail{position:sticky;top:var(--pad);align-self:start}
+.rail-inner{max-width:244px}
+.intro{margin:0 0 44px}
+.intro a{font-weight:600}
+.intro a:hover{color:var(--accent)}
+.toc{list-style:none;margin:0 0 22px;padding:0}
+.toc li{display:flex;gap:6px}
+.toc .n{color:var(--ink);min-width:1.4em}
+.toc a{color:var(--ink);transition:color .35s ease}
+.toc a:hover{color:var(--accent);transition:color .08s ease}
+.toc a.on{color:var(--accent)}
+@media (prefers-reduced-motion: reduce){.toc a{transition:none}}
+.rail-links a{display:block;color:var(--ink)}
+.rail-links a:hover{color:var(--accent)}
+/* ---------- a project row ---------- */
+.proj{display:grid;grid-template-columns:var(--text) minmax(0,1fr);column-gap:var(--pad);
+  margin-bottom:96px;align-items:start}
+.proj h2{font-size:13.5px;font-weight:inherit;margin:0 0 10px}
+.proj h2 .yr{color:var(--muted)}
+.desc{margin:0 0 10px;max-width:34em}
+.where{color:var(--muted);margin:0 0 10px}
+.go{display:block;color:var(--ink);border-bottom:1px solid var(--rule);width:max-content;
+  margin-bottom:3px}
+.go:hover{border-bottom-color:var(--ink)}
+.tags{color:var(--muted);margin-bottom:10px}
+/* ---------- media ---------- */
+.m{margin:0 0 14px}
+.m img{width:100%;display:block}
+.v{position:relative;aspect-ratio:16/9;background:var(--tile)}
+.v iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.sc{width:100%;height:166px;border:0;display:block}
+.cap{color:var(--muted);margin-top:6px}
+.m video{width:auto;max-width:100%;max-height:78vh;display:block;background:var(--tile)}
+.loop{position:relative;aspect-ratio:16/9;background:var(--tile);overflow:hidden}
+.loop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;
+  transition:opacity .7s ease}
+.loop img.on{opacity:1}
+/* landing media: border hugs the image, no white mat */
+.proj .m > img,.proj .m .loop,.proj .m .v,.proj .m video{
+  border:1px solid var(--rule);border-radius:10px}
+.proj .m .loop,.proj .m .v{overflow:hidden}
+.proj h2 a:hover{color:var(--accent)}
+.medialink{display:block}
+.medialink:hover .m > img,.medialink:hover .loop,.medialink:hover .v,
+.medialink:hover .m video{border-color:var(--ink)}
+/* ---------- expanding write-ups ---------- */
+.more{margin-top:10px}
+/* ---------- about ---------- */
+.about{display:grid;grid-template-columns:200px minmax(0,var(--measure));column-gap:var(--pad);
+  align-items:start}
+.bio{line-height:1.62;max-width:none}
+.bio p{margin:0 0 14px}
+.cvwrap{display:grid;grid-template-columns:minmax(0,640px) minmax(0,1fr);
+  column-gap:var(--pad);align-items:start;margin-top:22px}
+.details a{border-bottom:1px solid var(--rule)}
+.details a:hover{border-bottom-color:var(--ink)}
+.cv{max-width:640px}
+.cv h3{font-size:11.5px;font-weight:inherit;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted);margin:26px 0 8px}
+.cv h3:first-child{margin-top:0}
+.cv .r{display:flex;gap:16px;padding:5px 0;border-bottom:1px solid var(--rule)}
+.cv .r .y{flex:0 0 118px;color:var(--muted)}
+.cv .r .cvlink{white-space:nowrap;color:var(--ink);text-decoration:none;
+  border-bottom:1px solid var(--muted)}
+.cv .r .cvlink:hover{border-bottom-color:var(--ink)}
+.cv .r .cvlink:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.headshot{max-width:200px;margin-bottom:14px}
+.shots{columns:3;column-gap:14px;margin-top:40px}
+.shots > *{display:block;break-inside:avoid;margin:0 0 14px}
+.shots img{width:100%;display:block}
+
+/* ---------- write-up pages (from the previous build) ---------- */
+.split .details{font-size:13.5px;line-height:1.5;margin-top:14px}
+.split .details a{border-bottom:1px solid var(--rule)}
+.split .details a:hover{border-bottom-color:var(--ink)}
+.detail{max-width:100%}
+.detail h1{font-size:15px;font-weight:inherit;margin:0 0 3px}
+.detail .sub{color:var(--muted);font-size:13px;margin-bottom:9px}
+/* ---------- write-up header: hero, year rule, two-column meta ---------- */
+.detail .hero{margin:0}
+.detail .hero img{width:100%;display:block;border:1px solid var(--rule);border-radius:10px}
+.detail .hero video{width:100%;display:block;border:1px solid var(--rule);border-radius:10px}
+.proj .m video.clip{width:100%}
+.detail .yearline{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  padding:11px 0;margin:20px 0 0;color:var(--ink)}
+.detail .phead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  column-gap:var(--pad);padding-top:34px;margin-bottom:128px;align-items:start}
+.detail .pmeta h1{margin:0 0 18px}
+.detail .role{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px;
+  color:var(--muted);margin-top:4px}
+.detail .role .rk{color:var(--muted)}
+.detail .pdesc{font-size:15px;line-height:1.62;max-width:34em}
+.detail .phead .links{margin:18px 0 0}
+.detail .essay{margin-top:0}
+.detail .tools{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);
+  margin-bottom:10px}
+.detail .links{font-size:13px;margin-bottom:24px}
+.detail .links a{border-bottom:1px solid var(--rule)}
+.detail .links a:hover{border-bottom-color:var(--ink)}
+a.ln{border-bottom:1px solid var(--rule)}
+a.ln:hover{border-bottom-color:var(--ink)}
+.detail .body{max-width:var(--measure);font-size:15px;line-height:1.62;margin-bottom:52px}
+.detail .media{margin-bottom:22px}
+.detail .vid{position:relative;aspect-ratio:16/9;background:var(--tile);margin-bottom:8px;
+  max-width:var(--measure)}
+.detail .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.detail .vid.nocap{margin-bottom:52px}
+.detail .vcap{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);
+  margin-bottom:52px}
+.essay{max-width:100%;font-size:15px;line-height:1.62;margin:-30px 0 64px}
+.essay > p{max-width:var(--measure)}
+.essay figure{margin:0 0 30px}
+.essay figure.narrow{max-width:var(--measure)}
+.essay figure.sm{max-width:430px}
+.essay .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:14px;row-gap:54px;
+  align-items:start;margin:0 0 70px}
+.essay .gallery figure{margin:0}
+.essay .gallery figure:nth-child(3n+2){transform:translateY(40px)}
+.essay .row{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start;margin-bottom:20px}
+.essay .row figure{margin:0}
+.essay .row p{max-width:none}
+.essay .row p:first-child{margin-top:0}
+.essay .row p:last-child{margin-bottom:0}
+.essay .row.refs{grid-template-columns:1fr 1fr;max-width:620px;margin-top:14px}
+.essay .row.refs figure{margin:0}
+.essay .row.refs img{width:100%;display:block}
+.essay .row.refs figcaption{margin-top:6px}
+/* the reference stills open the films, so they read as links, not as zoomable thumbs */
+.essay .row.refs a,.essay .row.refs .frame,.essay .row.refs img{cursor:pointer}
+.essay .row.pair{align-items:center}
+.essay .row.pair.imgleft{grid-template-columns:1fr 0.78fr}
+/* the sketch fills its box: no frame padding, no height cap leaving side gutters */
+.essay .row.pair.imgleft figure .frame{padding:0}
+.essay .row.pair.imgleft figure img{width:100%;max-height:none;margin:0}
+.essay .row.pair .sec{margin-bottom:0}
+.essay .row.pair figure img{width:auto;max-width:100%;max-height:300px;margin:0 auto}
+/* the paired diagrams keep their mat — it makes the cards read as one set */
+.essay .row.pair figure .frame{padding:14px}
+.essay .row.pair figure .frame img{border-radius:3px}
+.essay .row.pair.tall figure img{max-height:440px}
+.essay figure img{width:100%;display:block;border:0}
+/* framed media: thin rule that darkens on hover, click to expand */
+.frame{display:block;border:1px solid var(--rule);border-radius:10px;overflow:hidden;
+  background:#fff;transition:border-color .18s ease;cursor:zoom-in;line-height:0}
+.frame:hover{border-color:var(--ink)}
+.frame img{border-radius:0}
+.essay .gallery figure img{border:1px solid var(--rule);cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:60;background:rgba(21,21,21,.93);cursor:zoom-out;
+  opacity:0;transition:opacity .34s ease}
+.lb.on{opacity:1}
+/* the image grows out of wherever the thumbnail sits on the page */
+.lb img{position:absolute;display:block;background:#fff;border-radius:4px;
+  transform-origin:0 0;transition:transform .44s cubic-bezier(.4,0,.22,1)}
+.lb .cap{position:absolute;left:28px;right:28px;bottom:16px;text-align:center;
+  color:#cfccc8;font-size:12px;letter-spacing:.03em}
+.lb .x{position:absolute;top:18px;right:22px;color:#cfccc8;font-size:20px;line-height:1}
+.lb .nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;
+  display:flex;align-items:center;justify-content:center;padding:0;color:#cfccc8;font-size:24px;
+  line-height:1;font-family:inherit;background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.18);
+  border-radius:999px;cursor:pointer;transition:color .15s ease,border-color .15s ease}
+.lb .nav:hover{color:#fff;border-color:rgba(255,255,255,.5)}
+.lb .nav:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lb .prev{left:18px}
+.lb .next{right:18px}
+.lb .count{position:absolute;left:0;right:0;top:18px;text-align:center;color:#cfccc8;
+  font-size:11px;letter-spacing:.07em}
+.lb .cap,.lb .x,.lb .nav,.lb .count{opacity:0;transition:opacity .3s ease .14s}
+.lb.on .cap,.lb.on .x,.lb.on .nav,.lb.on .count{opacity:1}
+@media (prefers-reduced-motion: reduce){
+  .frame,.lb,.lb img,.lb .cap,.lb .x{transition:none}
+  .lb{opacity:1}.lb img{transform:none}.lb .cap,.lb .x,.lb .nav,.lb .count{opacity:1}
+}
+.essay figcaption{font-size:12px;color:var(--muted);margin-top:8px;letter-spacing:.03em}
+/* inline snippets of the piece at the moments the text points to */
+.detail .snips{display:grid;gap:18px;margin:24px 0 36px;max-width:920px}
+.detail .snips.two{grid-template-columns:1fr 1fr}
+.detail .snips.one{grid-template-columns:1fr;max-width:560px}
+.detail .snips.one.tall{max-width:400px}
+.detail .snips.one.wide{max-width:840px}
+/* transport for the longer snippets: play/pause at the left, scrub bar beside it */
+.detail .snip .transport{display:flex;align-items:center;gap:12px;margin-top:10px}
+.detail .snip .transport .scrub{flex:1;margin-top:0}
+.pp{position:relative;flex:none;width:28px;height:28px;padding:0;background:none;
+  border:1px solid var(--rule);border-radius:999px;cursor:pointer;
+  transition:border-color .15s ease}
+.pp:hover{border-color:var(--ink)}
+.pp:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pp::before,.pp::after{content:"";position:absolute;top:50%;transform:translateY(-50%)}
+.pp[data-state="playing"]::before{left:9px;width:2px;height:10px;background:var(--ink)}
+.pp[data-state="playing"]::after{right:9px;width:2px;height:10px;background:var(--ink)}
+.pp[data-state="paused"]::before{left:10px;width:0;height:0;background:none;
+  border-left:9px solid var(--ink);border-top:5.5px solid transparent;
+  border-bottom:5.5px solid transparent}
+.pp[data-state="paused"]::after{display:none}
+/* scrub bar: click or drag to move through the clip */
+.detail .snip .scrub{position:relative;height:18px;cursor:pointer;touch-action:none}
+.detail .snip .scrub::before{content:"";position:absolute;left:0;right:0;top:7px;height:4px;
+  border-radius:2px;background:#e2dfda}
+.detail .snip .scrub .bar{position:absolute;left:0;top:7px;height:4px;width:0;
+  border-radius:2px;background:var(--ink)}
+.detail .snip .scrub .knob{position:absolute;top:3px;left:0;width:12px;height:12px;
+  margin-left:-6px;border-radius:50%;background:var(--ink);opacity:.55;
+  transition:opacity .15s ease}
+.detail .snip .scrub:hover .knob,.detail .snip .scrub:focus-visible .knob{opacity:1}
+.detail .snip .scrub:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.detail .snip video.seekable{cursor:pointer}
+.detail .snip.tall video{aspect-ratio:9/16}
+.essay .vidrow{display:grid;grid-template-columns:0.5626fr 2.148fr;gap:24px;
+  align-items:start;margin:22px 0 32px}
+.essay .vidrow figure{margin:0}
+/* the midterm demo: a vertical clip beside a still of the rig, columns in
+   proportion to each one's aspect ratio so the two images land on one height */
+.essay .vidrow.mid{grid-template-columns:0.5625fr 0.75fr;max-width:660px}
+.essay .vidrow.mid .snips{max-width:none;margin:0}
+.essay .vidrow.mid figure{margin:0}
+.essay .vidrow.mid figcaption{margin-top:7px}
+
+/* reference pictures alongside the text, kept small */
+.essay .wrapimg{display:flow-root;max-width:940px;margin:0 0 18px}
+.essay .wrapimg p{max-width:none;margin:0 0 22px}
+.essay .wrapimg p:last-child{margin-bottom:0}
+.essay .wrapimg figure{width:188px;margin:0 0 20px}
+.essay .wrapimg figure.fr{float:right;clear:right;margin-left:34px}
+.essay .wrapimg figure.fl{float:left;clear:left;margin-right:34px}
+/* the scene diagram is detailed, so it floats wider than the usual inline image and the
+   prose closes underneath it rather than leaving a dead column */
+.essay .wrapimg figure.avdiag{width:300px;margin-bottom:22px}
+.essay .wrapimg figure.avdiag a{display:block}
+.essay .wrapimg figure.avdiag a:hover img{opacity:.88}
+.detail .snip{margin:0}
+.detail .snip video{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;
+  background:var(--tile);border:1px solid var(--rule);border-radius:10px}
+.detail .snip figcaption{display:flex;align-items:center;gap:10px;margin-top:7px}
+/* a timeline for a piece with movements: the ensemble's structure on top, her own
+   sections under it, both laid out in true proportion to the running time */
+.essay .tline{margin:0 0 34px}
+.essay .tline .tlab{font-size:10px;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--muted);margin:0 0 5px}
+.essay .tline .tlab + .band + .tlab{margin-top:13px}
+.essay .tline .band{position:relative;height:26px;margin-bottom:0}
+.essay .tline .band div,.essay .tline .band button{position:absolute;top:0;bottom:0;
+  left:calc(var(--a) * 100% / var(--tot));width:calc((var(--b) - var(--a)) * 100% / var(--tot));
+  display:flex;align-items:center;padding:0 7px;overflow:hidden;white-space:nowrap;
+  font-size:10px;letter-spacing:.07em;text-transform:uppercase;border-radius:3px}
+.essay .tline .mv{background:var(--tile);color:var(--muted);
+  margin-right:2px;width:calc((var(--b) - var(--a)) * 100% / var(--tot) - 2px)}
+.essay .tline .mine{height:36px}
+.essay .tline .seg{background:#f4f1ed;border:1px solid var(--rule);color:var(--muted);
+  margin-right:2px;width:calc((var(--b) - var(--a)) * 100% / var(--tot) - 2px);
+  font-family:inherit;cursor:pointer;
+  transition:background .15s ease,border-color .15s ease,color .15s ease}
+.essay .tline .seg:hover{background:#ece8e2;border-color:var(--ink);color:var(--ink)}
+.essay .tline .seg.on{background:var(--accent);border-color:var(--accent);color:var(--ink);
+  font-weight:600}
+.essay .tline .seg:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.essay .tline .end{text-align:right;font-size:10px;letter-spacing:.07em;color:var(--muted);
+  margin-top:5px}
+/* one section at a time, in a single panel under the timeline */
+.essay .lnpanel{position:relative;max-width:var(--measure);min-height:112px;
+  padding-left:22px;border-left:2px solid var(--accent);margin-bottom:30px}
+.essay .lnsec h4{margin:0 0 6px}
+.essay .lnsec p{margin:0}
+.essay .lnsec[hidden]{display:none}
+.essay .lnsec{animation:lnin .22s ease both}
+@keyframes lnin{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+/* a section left for her to write — obvious on the page so it can't ship empty */
+.essay p.fillme{max-width:var(--measure);color:var(--muted);font-style:italic;
+  border:1px dashed var(--rule);border-radius:8px;padding:14px 16px}
+.snd{display:flex;align-items:center;justify-content:center;flex:none;width:28px;height:28px;
+  padding:0;color:var(--muted);background:none;border:1px solid var(--rule);border-radius:999px;
+  cursor:pointer;transition:color .15s ease,border-color .15s ease,background .15s ease}
+.snd:hover{color:var(--ink);border-color:var(--ink)}
+.snd[aria-pressed="true"]{color:var(--ink);border-color:var(--accent);background:var(--accent)}
+.snd:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.snd svg{width:15px;height:15px;display:block}
+.snd svg path{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.snd svg .cone{fill:currentColor;stroke-width:1.3}
+.snd .wave{display:none}
+.snd[aria-pressed="true"] .wave{display:inline}
+.snd[aria-pressed="true"] .slash{display:none}
+.essay .credit{display:block;margin:-18px 0 30px;font-size:11px;color:#a9a6a2;max-width:var(--measure)}
+.essay figcaption .credit{margin-top:5px}
+.essay video{width:auto;max-width:100%;max-height:78vh;display:block;margin:0 auto;
+  background:var(--tile)}
+.audio{max-width:var(--measure);margin-bottom:44px}
+.acap{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);
+  margin-bottom:8px}
+.essay.track-essay{margin:0 0 60px}
+.essay ul.map{list-style:none;padding:0;margin:0 0 18px;max-width:320px}
+.essay ul.map li{padding:4px 0;border-bottom:1px solid var(--rule)}
+.essay ul.map b{display:inline-block;width:2em;font-weight:500}
+.audio iframe{width:100%;height:166px;border:0;display:block}
+.essay > p{margin:0 0 22px}
+.essay .sec{max-width:var(--measure);padding-left:22px;border-left:1px solid var(--rule);margin-bottom:22px}
+.essay h3.part{font-size:12px;font-weight:inherit;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink);margin:66px 0 20px;padding-bottom:9px;border-bottom:1px solid var(--rule);
+  max-width:var(--measure)}
+.essay h3.part:first-child{margin-top:0}
+.detail h3.part{font-size:12px;font-weight:inherit;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink);margin:66px 0 20px;padding-bottom:9px;border-bottom:1px solid var(--rule);
+  max-width:var(--measure)}
+/* collapsible section — same visual weight as h3.part, click to open */
+.detail .fold{margin:66px 0 0;max-width:var(--measure)}
+.detail .fold > summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;
+  gap:10px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);
+  padding-bottom:9px;border-bottom:1px solid var(--rule)}
+.detail .fold > summary::-webkit-details-marker{display:none}
+.detail .fold > summary::after{content:"+";margin-left:auto;font-size:14px;line-height:1;
+  letter-spacing:0;color:var(--muted)}
+.detail .fold[open] > summary::after{content:"\2212"}
+.detail .fold > summary:hover{color:var(--accent)}
+.detail .fold > summary:hover::after{color:var(--accent)}
+.detail .fold > .vid{margin-top:20px}
+.detail .fold > .foldnote{margin:18px 0 0;color:var(--muted);max-width:var(--measure)}
+.detail .fold > .track-essay + .vid{margin-top:52px}
+.detail .fold > .vlink{margin-top:20px}
+.detail .vlink{margin:0 0 26px}
+.detail .vlink .atnote{display:block;margin-top:7px;font-size:13px;color:var(--muted)}
+.detail .vlink .go{font-size:13.5px;padding-bottom:3px;max-width:100%}
+/* IPA reference charts — side by side, click to open full size. The columns are in
+   proportion to each chart's aspect ratio, so the two come out the same height. */
+.essay .charts{display:grid;grid-template-columns:2.577fr 1.181fr;gap:22px;align-items:start;
+  max-width:940px;margin:4px 0 10px}
+.essay .charts figure{margin:0}
+.essay .charts img{width:100%;display:block}
+.essay .charts figcaption{margin-top:6px}
+/* the MRI clip rides alongside the prose */
+.detail .snips.one.mri{max-width:180px;margin:2px 0 8px}
+.detail .snips.one.mri video{aspect-ratio:90/86;object-fit:contain;background:#000}
+.essay .wrapimg .snips.one.mri{float:right;clear:right;width:180px;margin:2px 0 10px 34px}
+/* Structure / Transitions — scale drawings of the piece with everything on screen at
+   once. The bar is true to duration; clicking a segment starts the video there. */
+.essay .tl{max-width:940px;margin:22px 0 8px}
+.essay .tl .bar{display:flex;gap:2px;height:30px}
+.essay .tl .seg{flex:none;width:calc((var(--b) - var(--a)) * 100% / var(--tot) - 2px);
+  display:flex;align-items:center;justify-content:center;padding:0 6px;font:inherit;font-size:10px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--muted);background:#f4f1ed;
+  border:1px solid var(--rule);cursor:pointer;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis;transition:background .15s ease,border-color .15s ease,color .15s ease}
+.essay .tl .seg:hover,.essay .tl .seg.lit{background:var(--accent);border-color:var(--accent);
+  color:var(--ink)}
+.essay .tl .seg:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.essay .tl .ticks{position:relative;height:15px;margin-top:5px;font-size:10px;letter-spacing:.07em;
+  color:var(--muted)}
+.essay .tl .ticks span{position:absolute;left:calc(var(--at) * 100% / var(--tot));
+  transform:translateX(-50%);white-space:nowrap}
+.essay .tl .ticks span.first{transform:none}
+.essay .tl .ticks span.last{left:auto;right:0;transform:none}
+.essay .tl .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:16px}
+.essay .tl .card{margin:0;padding-left:12px;border-left:2px solid var(--rule);
+  transition:border-color .15s ease}
+.essay .tl .card.lit{border-left-color:var(--accent)}
+.essay .tl .card h4{font-size:12px;font-weight:inherit;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--ink);margin:0 0 4px}
+.essay .tl .card .when{font-size:10px;letter-spacing:.07em;color:var(--muted);margin:0 0 8px}
+.essay .tl .card .what{max-width:none;margin:0 0 10px;font-size:13px}
+.essay .tl .card figure{margin:0 0 8px}
+.essay .tl .card img{width:100%;display:block}
+.essay .tl .jump{display:inline-block;margin-top:2px;font-size:10px;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--muted);background:none;border:1px solid var(--rule);
+  border-radius:999px;padding:6px 12px;cursor:pointer;font-family:inherit;
+  transition:color .15s ease,border-color .15s ease}
+.essay .tl .jump:hover{color:var(--ink);border-color:var(--ink)}
+.essay .tl .jump:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* the transition chain: name, arrow + what happens between, name, ... */
+.essay .chain{display:grid;grid-template-columns:auto 1fr auto 1fr auto 1fr auto;
+  align-items:start;gap:14px;max-width:940px;margin:22px 0 30px}
+.essay .chain .name{align-self:center;font-size:10px;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--ink);background:#f4f1ed;border:1px solid var(--rule);border-radius:999px;
+  padding:7px 12px;white-space:nowrap}
+.essay .chain .step{margin:0}
+.essay .chain .step figure{margin:0 0 7px}
+.essay .chain .step img{width:100%;display:block}
+.essay .chain .step .arrow{display:block;height:2px;background:var(--accent);margin:0 0 7px;
+  position:relative}
+.essay .chain .step .arrow::after{content:"";position:absolute;right:0;top:-3px;
+  border-left:7px solid var(--accent);border-top:4px solid transparent;
+  border-bottom:4px solid transparent}
+.essay .chain .step p{max-width:none;margin:0;font-size:12px;color:var(--muted)}
+.essay .sec h4{font-size:12px;font-weight:inherit;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--ink);margin:0 0 7px}
+.essay .sec p{margin:0}
+.essay .sec p + p{margin-top:14px}
+.essay .sec ul.map{margin:14px 0 0}
+a.ts{color:var(--ink);border-bottom:1px solid var(--rule);cursor:pointer;white-space:nowrap;
+  font-variant-numeric:tabular-nums}
+a.ts:hover{border-bottom-color:var(--ink)}
+.detail{max-width:860px}
+.essay{max-width:100%;font-size:15px;line-height:1.62;margin:0 0 48px}
+
+
+/* roomier write-up column; text-led two-column rows */
+.detail{max-width:1000px}
+.essay .row{grid-template-columns:1.25fr 1fr;gap:28px}
+.essay .gallery{column-gap:14px}
+@media (max-width:860px){
+  .page{grid-template-columns:1fr;row-gap:26px;padding:18px}
+  .rail{position:static}
+  .rail-inner{max-width:none}
+  .proj,.about{grid-template-columns:1fr;row-gap:14px;margin-bottom:56px}
+  .cvwrap{grid-template-columns:1fr;row-gap:22px}
+  .essay .row,.essay .gallery,.essay .wvids,.shots{grid-template-columns:1fr;columns:1}
+  .essay .vidrow,.essay .vidrow.mid,.detail .snips.two{grid-template-columns:1fr}
+  .essay .vidrow.mid .snips{max-width:250px}
+  .essay .vidrow.mid > figure{max-width:290px}
+  .essay .tline .band div{padding:0 4px;font-size:9px}
+  .essay .tline .band.mine{position:static;height:auto;display:flex;flex-wrap:wrap;gap:5px;
+    margin-top:2px}
+  .essay .tline .band button.seg{position:static;top:auto;bottom:auto;left:auto;width:auto;
+    margin:0;min-height:36px;padding:0 13px;font-size:10px;border-radius:999px;
+    justify-content:center}
+  .essay .tline .end{margin-top:9px}
+  .essay .lnpanel{min-height:0;padding-left:16px}
+  .essay .tl .bar{height:auto;flex-wrap:wrap;gap:5px}
+  .essay .tl .seg{width:auto;min-height:34px;padding:0 13px;border-radius:999px}
+  .essay .tl .ticks{display:none}
+  .essay .tl .cards{grid-template-columns:1fr 1fr;gap:14px}
+  .essay .chain{grid-template-columns:1fr;gap:10px}
+  .essay .chain .name{justify-self:start}
+  .essay .wrapimg figure.fr,.essay .wrapimg figure.fl{float:none;clear:both;
+    width:auto;max-width:280px;margin:0 0 20px}
+  .essay .wrapimg .snips.one.mri{float:none;clear:both;margin:0 0 18px}
+  .essay .charts{grid-template-columns:1fr;gap:18px}
+}
+@media (max-width:860px){
+  .essay .row,.essay .gallery,.essay .wvids{grid-template-columns:1fr}
+  /* the narrower prose column is a desktop split; on a phone the pair stacks */
+  .essay .row.pair.imgleft{grid-template-columns:1fr}
+  .detail .vid,.essay figure.narrow,.audio{max-width:100%}
+}</style>
+</head>
+<body>
+
+<div class="page">
+  <aside class="rail">
+    <div class="rail-inner">
+      <p class="intro"><a href="#/">Yasemin Rees</a> <span id="railbio"></span></p>
+      <ol class="toc" id="toc"></ol>
+      <div class="rail-links"><a href="#about">About</a></div>
+    </div>
+  </aside>
+  <main id="main"></main>
+</div>
+
+<script>
+const PROJECTS = [
+  {
+    slug:"the-body-is-resonant",
+    title:"The Body is Resonant",
+    listCover:true,
+    clip:"images/ee1-loop.mp4", clipHero:true,
+    year:2023,
+    media:["installation","performance"],
+    where:"Exploded Ensemble \u2014 A Road With Trees, WQED Studio A. Solo work, developed into a group piece with Katherine, Jason, Tate and Shangyi",
+    img:"images/ee1-performance.jpg", images:[],
+    body:"A solo piece about using the body as a resonant vessel, which grew into the ensemble's final group work. Contact mics on the body, mapped one-to-one to loudspeakers, with my performance drawn from the IPA charts.",
+    essay:`
+<h3 class="part">Context</h3>
+
+<div class="wrapimg">
+  <div class="snips one mri"><figure class="snip">
+    <video data-src="images/mri-z.mp4" muted loop playsinline preload="none"></video>
+    <figcaption><button class="snd" type="button" aria-pressed="false" aria-label="Sound" title="Sound"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="cone" d="M4 9h3.6L12 4.8v14.4L7.6 15H4z"/><path class="wave" d="M15.4 9.3a3.9 3.9 0 0 1 0 5.4"/><path class="wave" d="M18.1 6.7a7.7 7.7 0 0 1 0 10.6"/><path class="slash" d="M15.6 9.6l5.2 4.8M20.8 9.6l-5.2 4.8"/></svg></button></figcaption>
+  </figure></div>
+  <p>My inspiration for The Body is Resonant came from my class The Linguistics of Turkic Languages
+  and the way that phonemes change the vibrations in our mouth.</p>
+  <p>I was inspired by these MRI videos of the mouth. This video is of Voiced alveolar fricative (z).</p>
+  <p class="credit">MRI video from <a class="ln" href="https://www.seeingspeech.ac.uk/ipa-charts/?chart=1" target="_blank" rel="noopener">Seeing Speech</a> &mdash; Lawson, E., J. Stuart-Smith, J. M. Scobbie &amp; S. Nakai (2018), University of Glasgow. Used unaltered under CC BY-NC-ND 4.0.</p>
+</div>
+
+<div class="charts">
+  <figure><a href="images/ipa-consonants.webp" target="_blank" rel="noopener" title="Open full size">
+    <img src="images/ipa-consonants.webp" alt="The IPA pulmonic consonant chart: place of articulation across the top, manner of articulation down the side"
+      onerror="this.closest('figure').hidden=true"></a>
+    <figcaption>Consonants &mdash; place across, manner down.</figcaption></figure>
+  <figure><a href="images/ipa-vowels.webp" target="_blank" rel="noopener" title="Open full size">
+    <img src="images/ipa-vowels.webp" alt="The IPA vowel quadrilateral: front to back across, close to open down, with rounded and unrounded pairs"
+      onerror="this.closest('figure').hidden=true"></a>
+    <figcaption>Vowels &mdash; front to back across, close to open down.</figcaption></figure>
+</div>
+
+<p class="credit">Charts &copy; International Phonetic Association, CC BY-SA 3.0.</p>
+
+<h3 class="part">The premise</h3>
+
+<p>The Body is Resonant began as a solo proposal built in three layers, each one adding a
+performer and a new variable.</p>
+
+<div class="row pair imgleft">
+  <figure><a href="images/ee1-layer1.png" target="_blank" rel="noopener" title="Open full size">
+    <img src="images/ee1-layer1.png" alt="Contact mic placements on the body, each mapped to its own speaker"
+      onerror="this.closest('figure').hidden=true"></a></figure>
+  <div class="sec">
+    <h4>Layer 1 &middot; Being the body of the piece</h4>
+    <p>The main idea of this performance is to use the human body as the resonant vessel. To amplify
+    the voice and the body, contact mics will be placed on &ldquo;interesting&rdquo; parts of the body.
+    These contact mics will then have a 1-1 mapping of loudspeaker to mic. This gives the effect of
+    taking your body and dispersing it across the room.</p>
+  </div>
+</div>
+
+<div class="row pair imgleft">
+  <figure><a href="images/ee1-layer2.png" target="_blank" rel="noopener" title="Open full size">
+    <img src="images/ee1-layer2.png" alt="A transducer on the sternum feeding frequency back into the body"
+      onerror="this.closest('figure').hidden=true"></a></figure>
+  <div class="sec">
+    <h4>Layer 2 &middot; Sending frequencies into the body</h4>
+    <p>Then, a transducer will be placed on the sternum. The goal is to use the body as a loudspeaker
+    while also seeing the effect of the formants of specific vowels in relation to the frequency being
+    fed into the body (through the transducer).</p>
+  </div>
+</div>
+
+
+<div class="row pair imgleft">
+  <figure><a href="images/ee1-layer3.png" target="_blank" rel="noopener" title="Open full size">
+    <img src="images/ee1-layer3.png" alt="A grid of body positions, and a bottle held to the mouth with a contact mic attached"
+      onerror="this.closest('figure').hidden=true"></a></figure>
+  <div class="sec">
+    <h4>Layer 3 &middot; Navigating body positions</h4>
+    <p>Then, the body will be asked to perform different body positions. This will explore the effect
+    on the frequencies and formants based on body formation. Another idea is to hold resonant objects,
+    like a bottle, near the mouth to give natural acoustic effects to the voice.</p>
+  </div>
+</div>
+
+<h3 class="part">The midterm</h3>
+
+<p>By the midterm the piece had changed shape. Instead of three separate resonant bodies, the
+performers were connected to one another, so resonance moved through a chain of bodies and objects
+rather than staying inside a single one. Both performers wore contact mics on the larynx, and the
+signal split.</p>
+
+<figure class="narrow"><a href="images/ee1-iter2.png" target="_blank" rel="noopener" title="Open full size"><img src="images/ee1-iter2.png" alt="Second iteration: two bodies, one contact mic to a transducer, the other to a snare" onerror="this.closest('figure').hidden=true"></a>
+  <figcaption>Second iteration &mdash; the two performers wired into each other and into the snare.</figcaption></figure>
+
+<p>Running it &mdash; a transducer and its amplifier sitting right on the snare head, fed from the
+contact mic on the larynx.</p>
+
+<div class="vidrow mid">
+  <div class="snips one tall">
+    <figure class="snip tall">
+      <video class="seekable" data-src="images/ee1-mid-demo.mp4" muted loop playsinline preload="none"></video>
+      <div class="transport">
+        <button class="snd" type="button" aria-pressed="false" aria-label="Sound" title="Sound"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="cone" d="M4 9h3.6L12 4.8v14.4L7.6 15H4z"/><path class="wave" d="M15.4 9.3a3.9 3.9 0 0 1 0 5.4"/><path class="wave" d="M18.1 6.7a7.7 7.7 0 0 1 0 10.6"/><path class="slash" d="M15.6 9.6l5.2 4.8M20.8 9.6l-5.2 4.8"/></svg></button>
+        <button class="pp" type="button" data-state="playing" aria-label="Pause"></button>
+        <div class="scrub" tabindex="0" role="slider" aria-label="Seek within the clip"
+          aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="bar"></div><div class="knob"></div></div>
+      </div>
+      <figcaption><span>Demoing the flow of resonance through 2 bodies with the help of Shangyi</span></figcaption>
+    </figure>
+  </div>
+  <figure><a href="images/ee1-mid-rig.jpg" target="_blank" rel="noopener" title="Open full size">
+    <img src="images/ee1-mid-rig.jpg" alt="A snare drum lying flat with a transducer and a small red amplifier resting on the head, pushpins and wires across it, and preamps and cables on the table behind"
+      onerror="this.closest('figure').hidden=true"></a>
+    <figcaption>The rig &mdash; transducer and amplifier on the head, preamps and contact mics on the table behind.</figcaption></figure>
+</div>
+
+<p class="vlink"><a class="go" href="https://youtu.be/FtmAKjcjq54" target="_blank"
+  rel="noopener">Watch the midterm video essay on YouTube &#8599;</a></p>
+
+<h3 class="part">Final iteration</h3>
+
+<p>Because the mics sat on the larynx, the composition was driven by voiced phones; unvoiced ones do
+not resonate in the voice box. The feedback afterwards raised the question of why a snare at all,
+when other resonant objects might reflect the resonant body as well or better. That pointed at an
+expansion: trigger several objects with the voice, map each one to its own vowels and consonants,
+loop into one instrument and move through the others, with each instrument sent to its own
+loudspeaker.</p>
+
+<figure class="narrow"><a href="images/ee1-iter3.png" target="_blank" rel="noopener" title="Open full size"><img src="images/ee1-iter3.png" alt="Third iteration: one voice feeding transducers on a snare, floor tom, cymbal and wine glass, each with its own speaker" onerror="this.closest('figure').hidden=true"></a>
+  <figcaption>Third iteration &mdash; looping layers. One voice drives a transducer on each object, and every object has its own contact mic running to its own loudspeaker.</figcaption></figure>
+
+<h3 class="part">The final piece</h3>
+
+<p>The final piece was built largely on the third iteration of my project. It became a five-person
+live group performance, with Katherine, Jason, Tate and Shangyi, built in four movements.</p>
+
+<figure class="narrow"><a href="images/ee1-performance.jpg" target="_blank" rel="noopener" title="Open full size">
+  <img src="images/ee1-performance.jpg" alt="The final performance in a darkened studio: a singer at a microphone and music stand, players at laptops behind a table of electronics, and projections on hanging discs overhead"
+    onerror="this.closest('figure').hidden=true"></a>
+  <figcaption>The final performance &mdash; A Road With Trees, WQED Studio A.</figcaption>
+</figure>
+
+<figure><a href="images/ee-flow.png" target="_blank" rel="noopener" title="Open full size">
+  <img src="images/ee-flow.png" alt="Flow diagram of the final group performance"
+    onerror="this.closest('figure').hidden=true"></a>
+  <figcaption>Flow diagram for the final performance &mdash; cue sheet across 8:08.</figcaption>
+</figure>
+
+<p>The ensemble on the run-through, a week before the show. The table is the instrument: tin cans
+and glass dishes with transducers taped to them, each one wired to its own channel.</p>
+
+<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/DngUmxcVW8o"
+  title="Exploded Ensemble, Fall 2023 &mdash; test run" allowfullscreen
+  allow="accelerometer; clipboard-write; encrypted-media; picture-in-picture"></iframe></div>
+<div class="vcap">Test run &mdash; Exploded Ensemble, Fall 2023</div>
+<p class="credit">Recorded 29 November 2023, nine days before the show. This run lasts 5:23; the
+timings below follow the 8:08 performance.</p>
+
+<h3 class="part">My line through it</h3>
+
+<p>What I was doing with my voice across the piece, movement by movement. Click a section of my
+line to read it.</p>
+
+<div class="tline" style="--tot:488">
+  <div class="tlab">The ensemble</div>
+  <div class="band">
+    <div class="mv" style="--a:0;--b:240" title="Intro/Initial textures">Intro/Initial textures</div>
+    <div class="mv" style="--a:240;--b:338" title="Analog only">Analog only</div>
+    <div class="mv" style="--a:338;--b:470" title="Build up/rise in tension">Build up/rise in tension</div>
+    <div class="mv" style="--a:470;--b:488" title="Release/Conclusion">Release/Conclusion</div>
+  </div>
+  <div class="tlab">My line &mdash; click to read</div>
+  <div class="band mine" role="tablist" aria-label="My line through the piece">
+    <button class="seg on" type="button" role="tab" id="ln-t1" aria-controls="ln-p1" aria-selected="true" tabindex="0" data-ln="1" style="--a:0;--b:112">0:00</button>
+    <button class="seg" type="button" role="tab" id="ln-t2" aria-controls="ln-p2" aria-selected="false" tabindex="-1" data-ln="2" style="--a:112;--b:188">1:52</button>
+    <button class="seg" type="button" role="tab" id="ln-t3" aria-controls="ln-p3" aria-selected="false" tabindex="-1" data-ln="3" style="--a:188;--b:240">3:08</button>
+    <button class="seg" type="button" role="tab" id="ln-t4" aria-controls="ln-p4" aria-selected="false" tabindex="-1" data-ln="4" style="--a:240;--b:338">4:00</button>
+    <button class="seg" type="button" role="tab" id="ln-t5" aria-controls="ln-p5" aria-selected="false" tabindex="-1" data-ln="5" style="--a:338;--b:470">5:38</button>
+    <button class="seg" type="button" role="tab" id="ln-t6" aria-controls="ln-p6" aria-selected="false" tabindex="-1" data-ln="6" style="--a:470;--b:488">7:50</button>
+  </div>
+  <div class="end">8:08</div>
+</div>
+
+<div class="lnpanel">
+<div class="lnsec" data-ln="1" role="tabpanel" id="ln-p1" aria-labelledby="ln-t1">
+  <h4>0:00&ndash;1:52</h4>
+  <p>At the beginning of the piece, I started off using mostly nasals and vowels. I saw this as a good
+  way to introduce the piece and pitch match with Katherine&rsquo;s backing track. When Jason entered,
+  I started varying my phonemes more.</p>
+</div>
+
+<div class="lnsec" data-ln="2" role="tabpanel" id="ln-p2" aria-labelledby="ln-t2" hidden>
+  <h4>1:52&ndash;3:08</h4>
+  <p>When the vocoder came in, I started combining more phonemes together to make different phrases
+  and textures. I also realized that voiceless consonants don&rsquo;t react to the vocoder as much, so
+  that came in handy when I didn&rsquo;t want to trigger the texture of the vocoder.</p>
+</div>
+
+<div class="lnsec" data-ln="3" role="tabpanel" id="ln-p3" aria-labelledby="ln-t3" hidden>
+  <h4>3:08&ndash;4:00</h4>
+  <p>After the pre-recorded speech started playing on the plate, I complimented it with some of the
+  same/similar words but varied my enunciation and length of each syllable.</p>
+</div>
+
+<div class="lnsec" data-ln="4" role="tabpanel" id="ln-p4" aria-labelledby="ln-t4" hidden>
+  <h4>4:00&ndash;5:38</h4>
+  <p>During the analog only section, I back tracked a bit and started doing drone-y phonemes to fill
+  up space and compliment the other analog textures. As everyone started to build up, I started
+  speaking with words again.</p>
+</div>
+
+<div class="lnsec" data-ln="5" role="tabpanel" id="ln-p5" aria-labelledby="ln-t5" hidden>
+  <h4>5:38&ndash;7:50</h4>
+  <p>A lot of u&rsquo;s, a&rsquo;s and vowels and experimentation here. Eventually, hit a pretty good
+  resonant frequency with my u&rsquo;s, so I focused on triggering the objects on the plate and snare
+  with it.</p>
+</div>
+
+<div class="lnsec" data-ln="6" role="tabpanel" id="ln-p6" aria-labelledby="ln-t6" hidden>
+  <h4>7:50&ndash;8:08</h4>
+  <p>Simple drone-y nasal sounds.</p>
+</div>
+</div>
+`
+  },
+  {
+    slug:"speaking-terms",
+    title:"Speaking Terms",
+    split:true,
+    clip:"images/av-loop.mp4", clipHero:true,
+    loop:["images/av-screengrab.jpg","images/av-ii.jpg","images/av-i.jpg"],
+    year:2024,
+    media:["audiovisual"],
+    where:"Audiovisual Composition",
+    tools:["Ableton Live","Adobe Premiere","Adobe After Effects"],
+    img:"images/av-screengrab.jpg",
+    images:[],
+    body:"The third of three pieces made over one semester for an audiovisual composition class, each working on a different part of the relationship between image and sound.",
+    videos:[
+      {
+        id:"6LuORw3D_Hw",
+        label:"III", nocap:true,
+        essay:`
+<p>"Speaking Terms" is an audiovisual composition that delves into the realm of transformations,
+contrasts, and the dissolution of meaning. Through the interplay of light and dark, reality and dream,
+coherence and incoherence, the piece navigates the boundaries of comprehension and existence. The
+audiovisual relationship within the composition serves as a vehicle to challenge perceptions and evoke
+emotional responses.</p>
+
+<h3 class="part">Context</h3>
+
+<p>I studied older audiovisual studies and relationships. To name a few:</p>
+
+<div class="row refs">
+  <figure><a href="https://www.youtube.com/watch?v=6Xc4g00FFLk" target="_blank" rel="noopener">
+    <img src="https://i.ytimg.com/vi/6Xc4g00FFLk/hqdefault.jpg" loading="lazy"
+      alt="Still from An Optical Poem: paper cut-out circles moving against a dark field"
+      onerror="this.closest('figure').hidden=true"></a>
+    <figcaption>An Optical Poem &mdash; Oskar Fischinger (1938)</figcaption></figure>
+  <figure><a href="https://www.youtube.com/watch?v=kuZbgM8yxtY" target="_blank" rel="noopener">
+    <img src="https://i.ytimg.com/vi/kuZbgM8yxtY/hqdefault.jpg" loading="lazy"
+      alt="Still from Five Film Exercises: soft coloured forms on black"
+      onerror="this.closest('figure').hidden=true"></a>
+    <figcaption>John &amp; James Whitney &mdash; <em>Five Film Exercises</em>, Film 1 (1943)</figcaption></figure>
+</div>
+
+<p>I followed audiovisual learnings from Michel Chion, who coined the term added value. Sound adds
+added value to the impression of an image. Chion also gave me synchresis, the moment a sound and an image lock together and read as one
+event, which is what grounds the piece whenever time comes loose. From Sergei Eisenstein I took
+audiovisual counterpoint, sound running against the image instead of doubling it, and from Pierre
+Schaeffer reduced listening, hearing a sound as an object rather than a message or a source.</p>
+
+<h3 class="part">Structure</h3>
+
+<div class="tl">
+ <div class="bar">
+  <button class="seg" type="button" data-s="0" data-v="6LuORw3D_Hw" data-t="0" style="--a:0;--b:60;--tot:247" aria-label="Play Intro, from 0:00">Intro</button>
+  <button class="seg" type="button" data-s="1" data-v="6LuORw3D_Hw" data-t="60" style="--a:60;--b:132;--tot:247" aria-label="Play Section A, from 1:00">Section A</button>
+  <button class="seg" type="button" data-s="2" data-v="6LuORw3D_Hw" data-t="132" style="--a:132;--b:213;--tot:247" aria-label="Play Section B, from 2:12">Section B</button>
+  <button class="seg" type="button" data-s="3" data-v="6LuORw3D_Hw" data-t="213" style="--a:213;--b:247;--tot:247" aria-label="Play Outro, from 3:33">Outro</button>
+ </div>
+ <div class="ticks">
+  <span style="--at:0;--tot:247" class="first">0:00</span>
+  <span style="--at:60;--tot:247">1:00</span>
+  <span style="--at:132;--tot:247">2:12</span>
+  <span style="--at:213;--tot:247">3:33</span>
+  <span class="last">4:07</span>
+ </div>
+ <div class="cards">
+  <article class="card" data-s="0">
+   <h4>Intro</h4>
+   <p class="when">0:00 &ndash; 1:00</p>
+   <p class="what">Voice introduced and warped</p>
+   <figure><a href="images/st-intro-b.webp" target="_blank" rel="noopener" title="Open full size"><img src="images/st-intro-b.webp" alt="Bare branches and the moon" loading="lazy" onerror="this.closest('figure').hidden=true"></a></figure>
+   <figure><a href="images/st-intro-c.webp" target="_blank" rel="noopener" title="Open full size"><img src="images/st-intro-c.webp" alt="The same trees torn into fire and glitch" loading="lazy" onerror="this.closest('figure').hidden=true"></a></figure>
+   <button class="jump" type="button" data-v="6LuORw3D_Hw" data-t="0">Play from 0:00</button>
+  </article>
+  <article class="card" data-s="1">
+   <h4>Section A</h4>
+   <p class="when">1:00 &ndash; 2:12</p>
+   <p class="what">Lighter section. Time in reality is altered.</p>
+   <figure><a href="images/st-intro-a.webp" target="_blank" rel="noopener" title="Open full size"><img src="images/st-intro-a.webp" alt="Cloud streaks over deep blue" loading="lazy" onerror="this.closest('figure').hidden=true"></a></figure>
+   <figure><a href="images/st-a-a.webp" target="_blank" rel="noopener" title="Open full size"><img src="images/st-a-a.webp" alt="Bright cloud bank, the sky opened up" loading="lazy" onerror="this.closest('figure').hidden=true"></a></figure>
+   <button class="jump" type="button" data-v="6LuORw3D_Hw" data-t="60">Play from 1:00</button>
+  </article>
+  <article class="card" data-s="2">
+   <h4>Section B</h4>
+   <p class="when">2:12 &ndash; 3:33</p>
+   <p class="what">Darker section. Textural and colorful.</p>
+   <figure><a href="images/st-b-b.webp" target="_blank" rel="noopener" title="Open full size"><img src="images/st-b-b.webp" alt="Oil-slick colour pulled across black" loading="lazy" onerror="this.closest('figure').hidden=true"></a></figure>
+   <figure><a href="images/st-b-c.webp" target="_blank" rel="noopener" title="Open full size"><img src="images/st-b-c.webp" alt="A dark figure, barely lit" loading="lazy" onerror="this.closest('figure').hidden=true"></a></figure>
+   <button class="jump" type="button" data-v="6LuORw3D_Hw" data-t="132">Play from 2:12</button>
+  </article>
+  <article class="card" data-s="3">
+   <h4>Outro</h4>
+   <p class="when">3:33 &ndash; 4:07</p>
+   <p class="what">Get lighter for one last time and closing scene</p>
+   <figure><a href="images/st-b-a.webp" target="_blank" rel="noopener" title="Open full size"><img src="images/st-b-a.webp" alt="Pond surface bleached to white and green" loading="lazy" onerror="this.closest('figure').hidden=true"></a></figure>
+   <button class="jump" type="button" data-v="6LuORw3D_Hw" data-t="213">Play from 3:33</button>
+  </article>
+ </div>
+</div>
+
+<h3 class="part">Transitions</h3>
+
+<p>How each part turns into the next.</p>
+
+<div class="chain">
+ <span class="name">Intro</span>
+ <div class="step">
+  <figure><a href="images/st-tr1.webp" target="_blank" rel="noopener" title="Open full size"><img src="images/st-tr1.webp" alt="Near white, a faint wash of pink" loading="lazy" onerror="this.closest('figure').hidden=true"></a></figure>
+  <span class="arrow"></span>
+  <p>Introduced dark glitch into lighter glitch &rarr; Lighter world</p>
+ </div>
+ <span class="name">Section A</span>
+ <div class="step">
+  <figure><a href="images/st-tr2.webp" target="_blank" rel="noopener" title="Open full size"><img src="images/st-tr2.webp" alt="A pond surface gone dark and grainy" loading="lazy" onerror="this.closest('figure').hidden=true"></a></figure>
+  <span class="arrow"></span>
+  <p>Time displaced. Pond turns into colorful grains into oil spillage</p>
+ </div>
+ <span class="name">Section B</span>
+ <div class="step">
+  <figure><a href="images/st-tr3.webp" target="_blank" rel="noopener" title="Open full size"><img src="images/st-tr3.webp" alt="The pond again, grain over green" loading="lazy" onerror="this.closest('figure').hidden=true"></a></figure>
+  <span class="arrow"></span>
+  <p>Similar to transition from Section A to B. Squiggly darkness into pond</p>
+ </div>
+ <span class="name">Outro</span>
+</div>
+
+<h3 class="part">Light and Dark</h3>
+
+<p>The contrast between light and dark serves as a central motif in the piece. This duality is
+  reflected both visually and aurally, with darkness representing clarity, understanding, and reality,
+  while lightness embodies obscurity, confusion, and the surreal, which is already contrasting to
+  intuition. However, there are times I break out of the association of lightness and instead correlate
+  it back to lighter sounds <a class="ts" data-v="6LuORw3D_Hw" data-t="70">[1:10]</a> and vice versa
+  <a class="ts" data-v="6LuORw3D_Hw" data-t="175">[2:55]</a>. The audiovisual relationship here is
+  orchestrated to create tension and ambiguity, drawing the audience into a state of uncertainty and
+  reflection.</p>
+
+<div class="snips two">
+  <figure class="snip">
+    <video data-src="images/st-0110.mp4" muted loop playsinline preload="none"></video>
+    <figcaption><button class="snd" type="button" aria-pressed="false" aria-label="Sound" title="Sound"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="cone" d="M4 9h3.6L12 4.8v14.4L7.6 15H4z"/><path class="wave" d="M15.4 9.3a3.9 3.9 0 0 1 0 5.4"/><path class="wave" d="M18.1 6.7a7.7 7.7 0 0 1 0 10.6"/><path class="slash" d="M15.6 9.6l5.2 4.8M20.8 9.6l-5.2 4.8"/></svg></button><span>1:10</span></figcaption>
+  </figure>
+  <figure class="snip">
+    <video data-src="images/st-0255.mp4" muted loop playsinline preload="none"></video>
+    <figcaption><button class="snd" type="button" aria-pressed="false" aria-label="Sound" title="Sound"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="cone" d="M4 9h3.6L12 4.8v14.4L7.6 15H4z"/><path class="wave" d="M15.4 9.3a3.9 3.9 0 0 1 0 5.4"/><path class="wave" d="M18.1 6.7a7.7 7.7 0 0 1 0 10.6"/><path class="slash" d="M15.6 9.6l5.2 4.8M20.8 9.6l-5.2 4.8"/></svg></button><span>2:55</span></figcaption>
+  </figure>
+</div>
+
+<h3 class="part">Reality and Dream</h3>
+
+<p>Another dichotomy present in the piece is the juxtaposition of reality and dream. This is
+  manifested through shifts in audio and visual elements, blurring the lines between what is tangible
+  and what is imagined <a class="ts" data-v="6LuORw3D_Hw" data-t="115">[1:55]</a>. As the piece
+  progresses, reality slips away, and the audio deforms and conforms at the same time, heightening the
+  sense of disorientation and prompting viewers to question the nature of their perceptions.</p>
+
+<div class="snips one">
+  <figure class="snip">
+    <video data-src="images/st-0155.mp4" muted loop playsinline preload="none"></video>
+    <figcaption><button class="snd" type="button" aria-pressed="false" aria-label="Sound" title="Sound"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="cone" d="M4 9h3.6L12 4.8v14.4L7.6 15H4z"/><path class="wave" d="M15.4 9.3a3.9 3.9 0 0 1 0 5.4"/><path class="wave" d="M18.1 6.7a7.7 7.7 0 0 1 0 10.6"/><path class="slash" d="M15.6 9.6l5.2 4.8M20.8 9.6l-5.2 4.8"/></svg></button><span>1:55</span></figcaption>
+  </figure>
+</div>
+
+<h3 class="part">Coherent and Incoherent</h3>
+
+<p>The composition also plays with the contrast between coherence and incoherence, both in terms of
+  narrative and sensory experience. Mundane conversations morph into abstract soundscapes, blurring the
+  boundaries between linguistic meaning and abstract sound
+  <a class="ts" data-v="6LuORw3D_Hw" data-t="38">[0:38]</a>. This distortion makes us reassess the
+  understanding of communication and reality.</p>
+
+<div class="snips one">
+  <figure class="snip">
+    <video data-src="images/st-0038.mp4" muted loop playsinline preload="none"></video>
+    <figcaption><button class="snd" type="button" aria-pressed="false" aria-label="Sound" title="Sound"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="cone" d="M4 9h3.6L12 4.8v14.4L7.6 15H4z"/><path class="wave" d="M15.4 9.3a3.9 3.9 0 0 1 0 5.4"/><path class="wave" d="M18.1 6.7a7.7 7.7 0 0 1 0 10.6"/><path class="slash" d="M15.6 9.6l5.2 4.8M20.8 9.6l-5.2 4.8"/></svg></button><span>0:38</span></figcaption>
+  </figure>
+</div>
+
+<h3 class="part">Temporal Disruption</h3>
+
+<p>An aspect of the audiovisual relationship is the manipulation of time. While the video remains,
+  the audio continues to progress, creating a sense of temporal disjunction
+  <a class="ts" data-v="6LuORw3D_Hw" data-t="49">[0:49]</a> and vice versa
+  <a class="ts" data-v="6LuORw3D_Hw" data-t="85">[1:25]</a>. This technique disrupts conventional
+  expectations of temporal flow, inviting viewers to contemplate the fluidity of time and the
+  subjective nature of perception. However, in moments of synchresis, time is grounded and we are
+  brought back.</p>
+
+<div class="snips two">
+  <figure class="snip">
+    <video data-src="images/st-0049.mp4" muted loop playsinline preload="none"></video>
+    <figcaption><button class="snd" type="button" aria-pressed="false" aria-label="Sound" title="Sound"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="cone" d="M4 9h3.6L12 4.8v14.4L7.6 15H4z"/><path class="wave" d="M15.4 9.3a3.9 3.9 0 0 1 0 5.4"/><path class="wave" d="M18.1 6.7a7.7 7.7 0 0 1 0 10.6"/><path class="slash" d="M15.6 9.6l5.2 4.8M20.8 9.6l-5.2 4.8"/></svg></button><span>0:49</span></figcaption>
+  </figure>
+  <figure class="snip">
+    <video data-src="images/st-0125.mp4" muted loop playsinline preload="none"></video>
+    <figcaption><button class="snd" type="button" aria-pressed="false" aria-label="Sound" title="Sound"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="cone" d="M4 9h3.6L12 4.8v14.4L7.6 15H4z"/><path class="wave" d="M15.4 9.3a3.9 3.9 0 0 1 0 5.4"/><path class="wave" d="M18.1 6.7a7.7 7.7 0 0 1 0 10.6"/><path class="slash" d="M15.6 9.6l5.2 4.8M20.8 9.6l-5.2 4.8"/></svg></button><span>1:25</span></figcaption>
+  </figure>
+</div>
+`
+      },
+      {
+        id:"FaIVSkwhy_Y",
+        label:"II", nocap:true,
+        part:"Other audiovisual compositions", collapse:true,
+        foldNote:"Other experimentations throughout the semester.",
+        essay:`
+<div class="wrapimg">
+  <figure class="avdiag fr"><a href="images/av-diagrams.png" target="_blank" rel="noopener" title="Open full size"><img src="images/av-diagrams.png" alt="Hand-drawn diagram comparing four scenes across both pieces" onerror="this.closest('figure').hidden=true"></a></figure>
+
+  <p>This piece was an exploration between creating two different audiovisual pieces using the same
+  sounds and videos but merging them into one at the end.</p>
+
+  <p>In my pieces, I used two techniques: changing the sound to the same video vs keeping the sound the
+  same to see its change and interaction with the video. An example of the first on is my use of spirals.
+  The sound for the same spiral in piece 1 <a class="ts" data-v="FaIVSkwhy_Y" data-t="43">[0:43]</a> <a class="ts" data-v="FaIVSkwhy_Y" data-t="47">[0:47]</a> is more wobbly
+  meanwhile even though 2 <a class="ts" data-v="FaIVSkwhy_Y" data-t="170">[2:50]</a> is also wobbly, it is more granular and percussive in
+  nature (I also tried to heighten the sense of the spiral getting bigger by increasing the pitch). To me,
+  even though the spiral is the same in both, they serve two completely different purposes in the piece
+  because of the sound. Though the textures over the spiral contribute to it as well. (Scenes 3 in
+  diagram)</p>
+
+  <p>On the other hand, Scenes 2 and 4 on the diagram show that even if the sound is similar, the
+  difference in the video will change our perception of the audiovisual relationship completely. For
+  Scene 2, the base wobble sound is the same but piece 1 <a class="ts" data-v="FaIVSkwhy_Y" data-t="50">[0:50]</a> feels more 1D meanwhile
+  piece 2 <a class="ts" data-v="FaIVSkwhy_Y" data-t="205">[3:25]</a> is more 2D because it visually has more moving lines. The perception
+  of the sound in scenes 4 is also very different even though the video techniques are quite different.
+  Piece 1 <a class="ts" data-v="FaIVSkwhy_Y" data-t="39">[0:39]</a> is experimenting with scale and angle of frame meanwhile piece 2
+  <a class="ts" data-v="FaIVSkwhy_Y" data-t="181">[3:01]</a> is focusing on exposure and cuts. This makes me perceive this scene in the
+  second piece to be may more bouncy and rhythmic.</p>
+
+  <p>In both of my pieces, I utilized a lot of lines, specifically vertical ones. While readapting the
+  first one into the second one, I made a conscious effort to add more horizontal lines and lines that
+  changed angles, as shown in Scene 1 <a class="ts" data-v="FaIVSkwhy_Y" data-t="10">[0:10]</a> <a class="ts" data-v="FaIVSkwhy_Y" data-t="160">[2:40]</a>. In the second
+  piece, as the video reversed and rotated, I played with the bpm and timing of the audio. In the first
+  one however, I was more strategic about the falling "rain" to feel very literal. (Scenes 1 in
+  diagram)</p>
+</div>
+`
+      },
+      {
+        id:"r1tIGZV4yJ8",
+        label:"I", nocap:true,
+        collapse:true,
+        essay:`
+<p>This is my first audiovisual composition. The goal was to rely on footage I shot myself, processed
+simply in post. Since the processing stayed minimal, I leaned into experimental shooting techniques
+instead, using suncatchers.</p>
+`
+      }
+    ]
+  },
+  {
+    slug:"video-controlled-pad",
+    title:"Video Controlled Pad",
+    clip:"images/maxmsp-loop.mp4", clipHero:true,
+    loop:["images/maxmsp-cover.jpg","images/maxmsp-ii.jpg"],
+    year:2023,
+    media:["systems"],
+    where:"Twisted Signals",
+    tools:["Max/MSP","Jitter"],
+    img:"images/maxmsp-cover.jpg", images:[],
+    body:"A patch that turns a video into a dark ambient pad. Two lines sweep the image and everything audible follows from what they read.",
+    videos:[
+      {id:"d6HMThMi5A8", link:true, label:"Video Controlled Dark Ambience Pad", at:540,
+       snip:"images/vcp-demo.mp4", snipCap:"From 9:00 \u2014 the patch running",
+       atNote:"The patch is walked through from the start; the demo \u2014 the patch actually playing \u2014 begins at 9:00.", essay:`
+<h3 class="part">1 &middot; Video and pixel detection</h3>
+
+<p>The sound comes out of a video. Slide, brightness, contrast, saturation and invert
+all change the image, and everything audible follows from that; only the speed of the notes and the
+gain are set by hand. The video is converted to 320 by 240 for convenience.</p>
+
+
+
+<p>Two lines, one red and one blue, sweep across the image at random, and the speed of that
+randomisation is a control. Each line reads one column of video at a time: rand~ into snapshot~,
+scaled, then a submatrix for that column. Slowing a line down makes it skip around more slowly.</p>
+
+
+<figure>
+  <img src="images/dap-fig1.svg" alt="Video reduced to 320 by 240, image controls applied, two lines sweeping the frame, and the object chain that lifts out one column of 240 luminosity values"
+    onerror="this.closest('figure').hidden=true">
+  <figcaption>FIG 01 &middot; How one column of pixels is taken out of the video.</figcaption>
+</figure>
+
+<h3 class="part">2 &middot; Building the soundscape</h3>
+
+<figure>
+  <img src="images/dap-fig2.svg" alt="The column feeding two voices: the blue line through jit.spill, itable, phasor and cycle~ to a bassline; the red line forking into a wavetable and a randomly picked note, then filter and gain, to an ambience pad"
+    onerror="this.closest('figure').hidden=true">
+  <figcaption>FIG 02 &middot; The two voices, built from the same column.</figcaption>
+</figure>
+
+<div class="row">
+  <div class="sec">
+    <h4>Blue line &middot; the bassline</h4>
+    <p>Luminosity runs 0 to 254, scaled down to MIDI notes 25 to 50 &mdash; deliberately low,
+    because this voice is the bassline.</p>
+  </div>
+  <div class="sec">
+    <h4>Red line &middot; the ambience</h4>
+    <p>A sub patcher takes all 240 values from the column and picks an index at random; that
+    luminosity becomes the note.</p>
+  </div>
+</div>
+
+<p>A parallel sub patcher does the same for gain, but takes twelve values instead of one. So gain,
+waveform and frequency all move together, which is where the dark ambient feel comes from. The
+speed the notes change at and the speed the gain changes at both stay under your hand.</p>
+
+<h3 class="part">3 &middot; Mapping the pixels to sound</h3>
+
+<figure>
+  <img src="images/dap-fig3.svg" alt="Luminosity 0 to 254 scaled onto MIDI 25 to 50 for the bassline and 48 to 72 for the ambience, with the blue line reading the column in order and the red line picking values at random"
+    onerror="this.closest('figure').hidden=true">
+  <figcaption>FIG 03 &middot; Luminosity becomes pitch. Dark plays low.</figcaption>
+</figure>
+
+<h3 class="part">The patch itself</h3>
+
+<figure><a href="images/patch-present.png" target="_blank" rel="noopener" title="Open full size">
+  <img src="images/patch-present.png" alt="The patch in Max presentation mode: the video source, five image controls, the frame with both sweep lines, each line's column, and below them the ambience and baseline toggles with their speed controls"
+    onerror="this.closest('figure').hidden=true"></a>
+  <figcaption>FIG 04 &middot; Presentation mode &mdash; everything the piece hands to a performer. Source video, the five image controls, a sweep speed per line, and the two voices with their own toggles. Everything below is the same patch opened up.</figcaption>
+</figure>
+
+<figure><a href="images/patch-input.png" target="_blank" rel="noopener" title="Open full size">
+  <img src="images/patch-input.png" alt="The top of the Max patch: a movie file into jit.matrix, jit.slide and jit.brcosa with their controls, and two video-randomizer subpatchers feeding the frame"
+    onerror="this.closest('figure').hidden=true"></a>
+  <figcaption>FIG 05 &middot; The video chain, as drawn in FIG 01. Both sweep lines are visible on the frame, with each line&rsquo;s selected column shown beside it.</figcaption>
+</figure>
+
+<figure><a href="images/patch-voices.png" target="_blank" rel="noopener" title="Open full size">
+  <img src="images/patch-voices.png" alt="The lower half of the Max patch: the wavetable branch at left, the ambience chain through mc.cycle~, mc.wave~ and mc.lores~ in the middle, the gain branch, and the baseline chain at right"
+    onerror="this.closest('figure').hidden=true"></a>
+  <figcaption>FIG 06 &middot; The two voices, as drawn in FIG 02. Wavetable branch at left, ambience through <i>mc.cycle~ @chans 12</i> and <i>mc.wave~ waveform</i> in the middle, baseline chain at right.</figcaption>
+</figure>
+`},
+      {id:"oIDSN8hIxQg", part:"More Max work", collapse:true, link:true, label:"Polylooper FM Synth", essay:`
+<p>For project 1, I built an 8-channel looper with a built in FM synth. The synth was the one we built in class with the added waveform selector. There are 3 main parts to it indicated with green, blue and red panels. You can also turn off all the notes being played on the synth by pressing the allnotesoff.</p>
+
+<p>Green: This houses the effects of pitch shift, reverb, and delay. These effects can only be activated after recording a loop onto a pad (using the first bank.) To trigger the effects, press down and hold on the corresponding pad on the second bank.</p>
+
+<p>Blue: This houses timbre and ADSR of the synth. Once the loop is recorded onto a pad, you can’t change these features. Thus, they must be changed before recording. This is also the case for the gain.</p>
+
+<p>Red: The EQ controls all of the voices in the loop.</p>
+
+<p>One thing I forgot mention in the video is that after you record a buffer onto a pad, to stop the loop from playing you can quickly press the same pad (essentially writing over a new buffer of ~0 seconds.)</p>
+
+<div class="sec">
+  <h4>The controller</h4>
+  <p>The patch runs off a hardware MIDI controller, and keeps a picture of it in the patch window
+  for reference. Each pad is assigned its own loop and buffer. The knobs carry the effects, with
+  one for pitch and one for overall gain.</p>
+  <p>To record, play on the keyboard while holding a pad; the signal goes into that pad's buffer
+  instance, and letting go starts it looping.</p>
+</div>
+
+<div class="sec">
+  <h4>Inside the patch</h4>
+  <p>The main looper patch is mostly a shell for the sub patches, and most of the work happens in
+  the polylooper sub patch. The waveform selector on the timbre knob steps through cycle, triangle,
+  saw and square. Within the green effects the signal runs reverb first, then pitch shift, then
+  delay.</p>
+</div>
+
+<div class="sec">
+  <h4>Why the EQ is global</h4>
+  <p>The EQ was meant to work like the other green effects, one per loop instance, but doing that
+  inside poly~ got tricky. It ended up affecting every loop at once instead.</p>
+</div>
+
+<div class="sec">
+  <h4>The delay artefact</h4>
+  <p>Sweeping the delay time drags through the signal and produces a squeaky sound. I tried to fix
+  it, decided it was a cool effect, and kept it.</p>
+</div>
+`}
+    ]
+  },
+  {
+    slug:"all-together-now",
+    title:"All Together Now",
+    year:2023,
+    media:["systems"],
+    where:"Possibilistic Design, with Shenai Chan, Grace Kolosek, Chloe Sun and Charlotte Lamm",
+    tools:["Max/MSP"],
+    img:"images/glove-1.jpg",
+    images:[], videos:[],
+    body:"A wearable glove that senses motion and heat and drives a Max/MSP synth patch. My contribution was the ideation, building, and audio side.",
+    essay:`
+<h3 class="part">Abstract</h3>
+
+<p>All Together Now is a practice of experimental capture. By wirelessly sensing motion and heat
+and porting the data over to a synth patch that generates responsive sound, our project suggests
+various rich contextualizations. In one sense, the project is a tool for archival work\u2014but
+instead of capturing text or photographs, wearers record the soundscape produced by their movements
+and touch. A family all wearing All Together Now while making dinner together at Thanksgiving can
+produce background music that doubles as a snapshot in time of a salient memory together. Or, the
+project might act as a FitBit-like peripheral to an app, in the sense that it picks up fragments of
+information (time spent cooking, dancing, hugging others, etc.) about your daily life. All Together
+Now is a record-keeper, an instrument, an interpersonal mediator, a peripheral to an app, and a
+mechanism for surveillance\u2014such is the manifold nature of any data-producing artifact in the
+21st century.</p>
+
+<h3 class="part">Context</h3>
+
+<div class="wrapimg">
+  <figure class="fr"><a href="images/atn-theremin.jpg" target="_blank" rel="noopener" title="Open full size"><img src="images/atn-theremin.jpg" alt="A Moog theremin on a stand" onerror="this.closest('figure').hidden=true"></a><figcaption>Theremin</figcaption></figure>
+  <figure class="fr"><a href="images/atn-mimu.jpg" target="_blank" rel="noopener" title="Open full size"><img src="images/atn-mimu.jpg" alt="A Mi.Mu glove, fingerless with a module at the wrist" onerror="this.closest('figure').hidden=true"></a><figcaption>Imogen Heap&rsquo;s Mi.Mu gloves</figcaption></figure>
+
+  <p>Our group was interested in creating an electronic wearable device that creates audio
+  according to the user's movement.</p>
+
+  <p>The oldest precedent of its kind is the theremin. While not a wearable, it's an elegant
+  example of using physical movement to manipulate sound. A more recent precedent is Imogen
+  Heap's Mi.Mu gloves. The Mi.Mu gloves use flex sensors and an orientation sensor to manipulate
+  music.</p>
+
+  <p>Our vision of the glove extends beyond performance. With so much access to physical data, we
+  wondered how this object might be embedded in the data-driven world we live in today.</p>
+
+  <figure class="fl"><a href="images/atn-sleep-blanket.jpg" target="_blank" rel="noopener" title="Open full size"><img src="images/atn-sleep-blanket.jpg" alt="A crocheted blanket, blue and cream, each stitch a span of sleep" onerror="this.closest('figure').hidden=true"></a><figcaption>Seung Lee, &ldquo;Sleep Blanket&rdquo;</figcaption></figure>
+
+  <p>Additionally, we were looking at artistic means of data visualization and representation of
+  everyday experiences. One precedent we focused on was Seung Lee's "Sleep Blanket." In the
+  crocheted blanket, Lee visualizes his son's first year of sleep through color and number of
+  stitches. This unique means of representing a seemingly "mundane" experience or monetarily
+  meaningless data, inspired the ethos of our project.</p>
+</div>
+
+<h3 class="part">Process</h3>
+
+<p>To create the piece during movement, there actually has to be a built in instrument in our
+glove.</p>
+
+<figure><a href="images/glove-arrows.jpg" target="_blank" rel="noopener" title="Open full size"><img src="images/glove-arrows.jpg" alt="The glove sewn, then wired with sensors, then worn" onerror="this.closest('figure').hidden=true"></a><figcaption>Glove</figcaption></figure>
+
+<div class="row">
+  <figure><a href="images/atn-sensors.jpg" target="_blank" rel="noopener" title="Open full size"><img src="images/atn-sensors.jpg" alt="The Arduino and accelerometer mounted on the glove" onerror="this.closest('figure').hidden=true"></a></figure>
+  <div class="sec">
+    <p>My main contribution was in the MAX/MSP side. The Accelerometer has 3 different axes. X-axis
+    establishes base pitch from 100 to 800 Hz. Y-axis is triggered by interval between the 3 pitches,
+    ranges from 0 to 100. Z-axis controls delay time / harmonic multiplier of drone (bonus feature).
+    Heat sensor changes speed of the phasor from 0.8 to 10 s</p>
+  </div>
+</div>
+
+<figure><a href="images/atn-field-testing.jpg" target="_blank" rel="noopener" title="Open full size"><img src="images/atn-field-testing.jpg" alt="Wearing the glove while opening a can, cooking, and reaching for someone" onerror="this.closest('figure').hidden=true"></a><figcaption>Field testing</figcaption></figure>
+
+<h3 class="part">Prototyping</h3>
+
+<figure><a href="images/atn-electronics.png" target="_blank" rel="noopener" title="Open full size"><img src="images/atn-electronics.png" alt="Heat and tilt sensors into an Arduino, over radio to a receiving Arduino, into Max/MSP by serial" onerror="this.closest('figure').hidden=true"></a><figcaption>Electronics</figcaption></figure>
+
+<figure><a href="images/glove-audio-diagram.png" target="_blank" rel="noopener" title="Open full size"><img src="images/glove-audio-diagram.png" alt="Audio signal diagram: accelerometer axes and heat sensor mapped onto the synth patch" onerror="this.closest('figure').hidden=true"></a><figcaption>Audio</figcaption></figure>
+
+<h3 class="part">In action</h3>
+
+<div class="vidrow">
+  <figure class="snip tall">
+    <video data-src="images/glove-in-action.mp4" muted loop playsinline preload="none"></video>
+    <figcaption><button class="snd" type="button" aria-pressed="false" aria-label="Sound" title="Sound"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="cone" d="M4 9h3.6L12 4.8v14.4L7.6 15H4z"/><path class="wave" d="M15.4 9.3a3.9 3.9 0 0 1 0 5.4"/><path class="wave" d="M18.1 6.7a7.7 7.7 0 0 1 0 10.6"/><path class="slash" d="M15.6 9.6l5.2 4.8M20.8 9.6l-5.2 4.8"/></svg></button></figcaption>
+  </figure>
+  <figure><a href="images/glove-action.jpg" target="_blank" rel="noopener" title="Open full size"><img src="images/glove-action.jpg" alt="The glove worn at a sink, a vending machine, and in a corridor" onerror="this.closest('figure').hidden=true"></a></figure>
+</div>
+
+<h3 class="part">Speculation</h3>
+
+<p>To the consumer, the glove is a novel, cute way to document your daily activities. While there is
+no practical use, it gives people a way to document their daily life in a new and interesting
+way.</p>
+
+<div class="sec">
+  <p>What if a grandparent who lived far away was able to listen to a grandchild's birthday even
+  though they could not be there physically?</p>
+
+  <p>What if someone could listen to a person's bike ride to work through a part of the world they
+  had never visited before? What does it sound like when they are signaling left and right?</p>
+
+  <p>What if a couple in a long distance relationship could listen to other's glove noise of them
+  doing errands as a way to feel more connected to one another?</p>
+</div>
+
+<p>There are even opportunities for the device to go beyond "the glove." All Together Now could
+potentially take in surrounding noises and create an ambient piece based on the sound and data it
+took in. It could also work in reverse; what if you could alter the already existing music you were
+listening to based on how you were moving.</p>
+
+<figure><a href="images/atn-spec-art.jpg" target="_blank" rel="noopener" title="Open full size"><img src="images/atn-spec-art.jpg" alt="Posters and a Met Opera House banner for a fictional ballet, When the dancers make the music" onerror="this.closest('figure').hidden=true"></a><figcaption>High class art</figcaption></figure>
+
+<figure><a href="images/atn-spec-ad.jpg" target="_blank" rel="noopener" title="Open full size"><img src="images/atn-spec-ad.jpg" alt="Street posters and a wall mural advertising the glove" onerror="this.closest('figure').hidden=true"></a><figcaption>The everyday ad</figcaption></figure>
+
+<figure><a href="images/atn-spec-app.jpg" target="_blank" rel="noopener" title="Open full size"><img src="images/atn-spec-app.jpg" alt="Phone mockups: a sound library, recording a meal with the family, and shareable year-in-review cards" onerror="this.closest('figure').hidden=true"></a><figcaption>Entertainment / interaction</figcaption></figure>
+`
+  },
+  {
+    slug:"vorcality",
+    title:"Vorcality",
+    hidden:true,
+    year:2024,
+    media:["performance"],
+    where:"Live organ performance",
+    tools:["Max/MSP","Max for Live","FluCoMa"],
+    img:"images/organ-1.jpg", images:[], videos:[],
+    body:"I made and performed a voice-controlled organ. I was deeply inspired by Kali Malone’s drone style and emulated some of the characteristics in her pieces. For the computer-controlled component, I made a Max for Live device using the FluCoMa package.",
+    essay:`
+<figure class="narrow"><img src="images/organ-1.jpg" alt="The organ performance" onerror="this.closest('figure').hidden=true"></figure>
+
+<div class="row">
+  <figure>
+    <video controls preload="metadata" playsinline>
+      <source src="images/organ.mp4" type="video/mp4">
+    </video>
+  </figure>
+  <figure><img src="images/organ-2.jpg" alt="The organ console with the laptops running the patch" onerror="this.closest('figure').hidden=true"></figure>
+</div>
+
+<p>The pipeline was: classification MFCC patch → regression patch → register and note generation.</p>
+
+<p>My first idea was a one-to-one classification of vowels:</p>
+<ul class="map">
+  <li><b>a</b> → pedals</li>
+  <li><b>o</b> → grand</li>
+  <li><b>i</b> → positif</li>
+  <li><b>e</b> → recit/swell</li>
+  <li><b>u</b> → antiphonal</li>
+</ul>
+
+<p>My second idea was that roundness controlled the stops – something more round triggered a more
+flute-like sound – and backness controlled the register – the closer you were to the back of your
+throat, the lower you went on the register (pedal being lowest).</p>
+
+<p>I went with the second idea, because it let me control the timbre of the organ more easily with my
+voice.</p>
+`
+  },
+  {
+    slug:"experimental-sound-synthesis",
+    title:"Experimental Sound Synthesis",
+    hidden:true,
+    year:2024,
+    media:["installation"],
+    where:"Group installation with the Inflatables course",
+    tools:["VCV Rack","Contact mic","Transducers"],
+    img:"images/img_7101.jpg", images:[], videos:[],
+    body:"Sound for an inflatable sculpture, built from VCV Rack patches, processed samples and contact mic recordings, and played through transducers on the sculpture.",
+    essay:`
+<figure class="narrow"><img src="images/img_7101.jpg" alt="The inflatable sculpture" onerror="this.closest('figure').hidden=true"></figure>
+
+<p>To get my VCV rack sound, I utilized a delay (Chronolab), a plate reverb (Plateau), LFOs, FM operator (FM-OP) and a pitch shifter (xVox Harmonic Pitch Shifter). I patched them in a way that felt like the sound was traveling underwater and in a loop with no end to time. It wasn’t included in the final sound installation because it had more of an underwater feel and we already had a lot of droney sounds being shifted around.</p>
+
+<p>For the ambient sound, I took my metal hanger sound file and put it into a simpler. Over time, the sample would get transposed down with a Down LFO. I also put on a grain delay to give it more texture. The sample also was getting panned at 0.03 Hz. This sound was largely used in its raw form and also its processed form. It gave the effect of decay and rebuilding which was the inflatable theme.</p>
+
+<p>For the contact mic sound, the raw form is me brushing a brush on the contact mic. I processed it by using a chorus and multiple delays that repitch and ping pong. I also gradually stretched each loop over time. This sound was sprinkled throughout the installation to complement the more drowned out, droney sounds.</p>
+
+<div class="gallery">
+  <figure><img src="images/img_7084.jpg" alt="" onerror="this.closest('figure').hidden=true"></figure>
+  <figure><img src="images/img_7094.jpg" alt="" onerror="this.closest('figure').hidden=true"></figure>
+  <figure><img src="images/img_7095.jpg" alt="" onerror="this.closest('figure').hidden=true"></figure>
+  <figure><img src="images/img_7096.jpg" alt="" onerror="this.closest('figure').hidden=true"></figure>
+  <figure><img src="images/img_7097.jpg" alt="" onerror="this.closest('figure').hidden=true"></figure>
+  <figure><img src="images/img_7098.jpg" alt="" onerror="this.closest('figure').hidden=true"></figure>
+</div>
+
+<p>The group’s overall intentions with the project was to create an environment of communication, in the context of mother trees and mycelium. This idea ended up shifting a little after we got our assigned inflatable group. This allowed us to embrace the show theme of abundant futures more. We started looking at our theme from more of a decay and growth standpoint. This made us think about sounds that were not only sparkly but also diminishing and descending sounds (using pitch bending and lower frequencies to fill up the frequency spectrum.)</p>
+
+<div class="row pair tall">
+  <div>
+    <p>After collecting everyone’s sounds, I assembled it in a way that felt like there was decay and growth over time and also over space. With our transducer set up, I was able to separate out sounds with different feels and timbres into different channels. This made it feel like there was cohesion but also some contrast on each ‘section’ of the inflatable. I wouldn’t have been able to do it without my groupmates: Dee spearheading the cable frenzy, Aresh making sure the transducers work on the sculpture, and Kyu with his infinite sound library to feed the final composition.</p>
+  </div>
+  <figure><a href="images/ess-diagram.png" target="_blank" rel="noopener" title="Open full size">
+    <img src="images/ess-diagram.png" alt="Floor plan showing the gallery, two transducer sets and wire runs to the sculpture"
+      onerror="this.closest('figure').hidden=true"></a>
+    <figcaption>Planning the room: the two transducer sets, the communication line between them,
+    and the wire runs needed to reach the sculpture from the walkway.</figcaption>
+  </figure>
+</div>
+`
+  },
+  {
+    slug:"electroacoustic-studies",
+    title:"Electroacoustic Works",
+    year:2022,
+    media:["composition"],
+    where:"Introduction to Electronic Music",
+    img:null, images:[], videos:[],
+    body:"Two pieces written alongside the history of electronic music \u2014 musique concr\u00e8te, tape technique, and early synthesis.",
+    audio:[
+      {id:"2395650252", label:"Beyaz Toprak", essay:`
+<p>My piece ‘Beyaz Toprak’ uncovers the realm of sounds from Turkey, most to all familiar sounds from my childhood. My goal was to take these sounds and twist some of them into completely different forms as a way to evoke reduced listening. Other sounds, however, more so resemble the original sound which I found was important for conveying a specific tonality as I set the scene. Since most of the sounds were transformed, I was able to feel and see these sounds in a completely different light and transform them to something more than just a compilation of field recordings. As mentioned before, I did not want to lose the oriental feelings some of these sounds evoked, and thus I used them in very intentional and symbolic ways.</p>
+
+<p>I considered the placement, characteristic and meaning of each of my gestures. I was very much inspired by my investigation of the gestures from our Week 5 Study of ‘Switched On’ by Manuella Blackburn. My introductory and transitional gestures are resonant of the source material. For example, my use of the call to prayer at minute 1:15 ignited the start of a new section and acted as a bridge. I also used lots of falling and rising gestures. Any sounds related to water or voice of some sort automatically has this fall and rise quality. I took advantage of them and used them as anchors within sections to build upon more static, singular, and pointy sounds. I also played around with bright and dark sounds and gestures which elevated the complexities of my overall sections. The intro was intentionally kept bright and light as a form of purity that comes from the sounds evoking a feeling of morning shimmer in the countryside. Specifically, the first beginning gesture was inspired by the cyclic intro gestures of ‘Switched On.’</p>
+
+<p>Recently, I encountered the piece ‘Part II’ from Tract: A Composition of Agitprop Music for Electromagnetic Tape by Ilhan Mimaroğlu. Ilhan Mimaroğlu, a Turkish electronic music composer, worked at the Columbia-Princeton Electronic Music Center under Vladimir Ussachevsk. This piece used propaganda style sounds, one of them being the voice of a Turkish singer. Inspired as I was from this piece, I found representations of this in my own composition. Around minute 2:50, as the bağlama, a Turkish string instrument, glistens in the background, we are met with strong gunshot like thuds of the tesbih, a small string of prayer beads that is carried around by many Turkish men. The tesbih is often used in non-prayer contexts, just like my grandfather does. The poetic aspect of struggle lies within the contrast between the characteristics of these sounds, similar to how Mimaroğlu conveyed the revolutionary struggle of the time using a sorrowful woman’s voice against ominous wavering pitches.</p>
+
+<p>There were many other techniques and methods I built off of electronic music history. I drew much inspiration from Cinema pour l’oreille. This concept of meaning being as important as the sound really resonated with the overall ideas for my composition. This goes hand in hand with my inspiration of imaginary landscapes as depicted from Dennis Smalley’s ‘Valley Flow’. I especially considered air and water, which in turn gave me flowy gestures. When I was building the piece, I considered non‑standard multi‑loudspeaker diffusion systems (NSMLs). Since they diffuse sound from many different speakers, I used lots of layering and panning. Just as how Magnetic era musicians played with the different possibilities of the tape recorder, I spliced my sounds into different components, namely the seagull sound.</p>
+
+<p>Overall, I mainly hope to evoke contrasting gestures such as bright and dark. The name of my piece translates to White Soil. I refer to this as the purity of soil. In Turkey, soil has a very strong nationalist meaning of land. However, the purity of a nation’s soil can waver and instead be ‘Kara Toprak,’ which translates to Dark Soil. This makes one culturally consider the impact we have on the soil and land that we live on.</p>
+`},
+      {id:"1437925468", label:"Peripheanse", essay:`
+<p>Rain is universal; it surpasses boundaries, physically and emotionally. Whether it is a soft drizzle or a thunderstorm, it brings you back to you. It has the power to ground you. ‘Peripheanse’ is an exploration into the ambience of rain. The title comes from the combination of the words peripheral and cleanse. In this case, I refer to peripheral as the corner of one’s hearing; sounds that you hear and fill your life but don’t consciously listen to. Frequently, we don’t listen to the rain with our full attention. We don’t internalize the characteristics of the sound of rain and slight differences in rain patterns. Each pattern has its own identity and presence that we miss if we do not give it out undivided attention. The piece intends to build the level of conscious hearing throughout, directing the attention to the sounds of rain and its intricacies. This allows for a cleansing of other thoughts from the mind.</p>
+
+<p>Each instance and gesture during the piece touches on the variety of feelings evoked by and reminiscent of the quality of rain. Section A (0:00 to 2:38) starts by introducing the ambience of rain with a glistening drone sound, replicating the feeling of calm before the storm. We are then met with one rain drop at a time. Throughout this section, the guitar pluck indicates a new droplet of rain hitting the surface. Of course, over time the number of droplets increase and become more intense. This section starts off with a light and bright tone, but quickly darkens and intensifies towards the end. I find that the difference in each of these gestures not only signifies a shift in the intensity of the rain but also works to shift the listener’s attention. The change in section is made evident by the rumble of thunder. Section B (2:38 to 4:18) is gloomier and darker than section A, but it continues the theme of plucks as rain drops. The synthesized drums also strictly use raw sounds that would be heard during a thunderstorm. This includes the crackling fire and variations of water sounds. The thunder bass continues the underlying tension within the section until its release at the end.</p>
+
+<p>I view ‘Peripheanse’ as a multi-genre-less piece. It includes elements of both ambient electronic and intelligent dance music. The most obvious feature of the atmospheric ambience is my use of the drone. The drone is a direct result of time stretching guitar chords which allows me to inspect the ‘insides of the chord.’ Sievers’ describes the drone as ‘The Voice of The Universe.’ I was able to unlock this universe of constant vibrations through my inspection of the chords. Therefore, I felt that the power of the drone was critical to my understanding of feelings evoked by rain. The drone inevitably mirrored a rainfall with its complex, subtle layers, and textural gestures. As mentioned before, the entrance of drums in Section B, shifts the energy of the piece. The drums bring texture to the bigger picture and play a role in contextualizing the other sounds. Section B allows for a freedom within gestures rather than imitating other characteristics of genres.</p>
+
+<p>It is important to acknowledge how Brian Eno’s process of coining ambient music is very similar to how I came to the inspiration for my piece. As Eno was listening to harp music that was too quiet compared to the loud rain outside, he chose to let himself open up to and acknowledge the sound of rain. He made the conscious decision to tune into the rain’s sound as opposed to giving his sole attention to the plucks of the harp. With shifting his attention between the two sounds, a new ambience was able to ‘fill’ the room. Quite similar to how one would feel listening to Erik Satie in the rain; the rain adds another quality to Satie’s music and Satie adds another complementary quality to the rain.</p>
+
+<p>I seek the power of this phenomenon in the way I take in nature and the sounds I experience in my everyday life. Even though one’s attention can wonder, ambience continues to form and modify. My instrumental composition, on the other hand, was inspired by Steve Reich’s ‘Electric Counterpoint: III. Fast’. Here, his attention to rhythmic development and repetition is critical to the build of the piece. I find that both attributes are very important to my gradual build of Section A. Every raindrop doesn’t hit the ground at the same time; it is syncopated in nature.</p>
+`}
+    ]
+  },
+  {
+    slug:"lunar-gala",
+    title:"Lunar Gala",
+    year:"2023\u20132024",
+    media:["composition"],
+    where:"MORII (2023) and LIMINAL (2024), Carnegie Mellon",
+    links:[{label:"MORII \u2014 Lunar Gala 2023", href:"https://2023.lunargala.org/#/lines"}],
+    img:null, images:[], videos:[],
+    audio:[
+      {id:"2394217893", label:"Atrophy \u2014 MORII, 2023"},
+      {id:"1858018527", label:"nurra \u2014 LIMINAL, 2024"}
+    ],
+    body:"Original scores for two lines in Lunar Gala, CMU's student-run fashion show and the largest fashion event in Pittsburgh. My goal was to bring each line alive using sound textures drawn from its own concept. The models walked to these pieces, so both keep a steady beat."
+  },
+  {
+    slug:"spatial-mothering",
+    title:"Spatial Mothering",
+    year:2025,
+    media:["composition"],
+    where:"For Grace Kolosek's senior thesis installation",
+    img:null, images:[], videos:[],
+    audio:[{id:"2172184431"}],
+    body:"Composed for Grace Kolosek's senior thesis on spatial mothering. I worked with recordings of her, her mother and grandmother, layering the generations of voices to carry that idea through her installation. Other field recordings came from her life \u2014 the stairs in her house, her dog barking. I warped and processed the audio to give it an ever-evolving feeling of motherhood inside a space."
+  }
+];
+
+const LANDING = [
+  {src:"images/home.jpg"},
+  {src:"images/000008490007.jpg"},
+  {src:"images/p3290081.jpg"},
+  {src:"images/dsc02914.jpg"},
+  {src:"images/abletonflick.jpg"},
+  {src:"images/wrctflick.jpg"},
+  {yt:"OCCW8Uh5lyI", title:"Cat Garage \u2014 Live on WPTS Radio"},
+  {yt:"zJy2ZXmfgj8", title:"Mila Moon \u2014 Live at West Egg, 2024"}
+];
+
+const BIO = `
+<p>Yasemin Rees is a Turkish-American guitarist and multi-instrumentalist, singer-songwriter, and
+electronic-music composer. Her work ranges from musique concr\u00e8te and installation to songwriting
+and playing in bands. She has a deep interest in sounds as sounds.</p>
+
+<p>She studied Statistics and Machine Learning at Carnegie Mellon, with a minor in Music Technology and
+Sonic Arts. She is now a data scientist at <a class="ln" href="https://chartmetric.com/" target="_blank" rel="noopener">Chartmetric</a>, building tools for artists and managers. She
+designs its track and artist similarity algorithms &mdash; genre clustering, audience profiles,
+track-level feature vectors &mdash; and its niche genre tagging, which finds seed tracks through
+playlist keyword searches and scores them by co-occurrence to improve genre classification.</p>
+
+<p>Currently, she is working on an alternative rock project called Hatch and an electronic
+pop duo project.</p>
+`;
+
+const CV = [
+  ["Education", [
+    ["2024","BS, Statistics and Machine Learning; minor in Music Technology and Sonic Arts, Carnegie Mellon University"]
+  ]],
+  ["Work Experience", [
+    ["2024\u2013","Data Scientist, Chartmetric"]
+  ]],
+  ["Installations & Performances", [
+    ["April 2024","Vorcality \u2014 Exploded Ensemble, Vox Humana, Church of the Ascension, Pittsburgh",
+      "https://art.cmu.edu/event/vox-humana/","Vox Humana"],
+    ["April 2024","Abundant Futures \u2014 Experimental Sound Synthesis, WQED Studio A, Pittsburgh",
+      "https://art.cmu.edu/event/abundant-futures/","Abundant Futures"],
+    ["December 2023","The Body is Resonant \u2014 Exploded Ensemble, A Road With Trees, WQED Studio A, Pittsburgh",
+      "#w/the-body-is-resonant","The Body is Resonant"]
+  ]],
+  ["Scores & Commissions", [
+    ["2025","Spatial Mothering \u2014 score for Grace Kolosek's senior thesis"],
+    ["2024","LIMINAL \u2014 Lunar Gala 2024"],
+    ["2023","MORII \u2014 Lunar Gala 2023"],
+    ["2021","Fye Farm \u2014 composer, short film dir. Amani Hagmagid, VCUarts Cinema",
+      "https://www.imdb.com/title/tt15314226/","Fye Farm"]
+  ]],
+  ["Bands", [
+    ["2026\u2013","Pop Duo"],
+    ["2026\u2013","Hatch"],
+    ["2024\u2013","Mila Moon"],
+    ["2021\u20132024","Cat Garage"]
+  ]],
+  ["Other Experience", [
+    ["2022\u20132024","Radio host, Pipeline, WRCT"],
+    ["2022\u20132024","AudioVisual Media Services, CMU \u2014 live sound and video recording for student performances"]
+  ]],
+  ["Skills & Tools", [
+    ["","Ableton Live, Max/MSP, Python, Adobe Premiere, Adobe After Effects, basic Arduino, live sound, multitrack recording"]
+  ]]
+];
+
+const CONTACT = `
+<a href="mailto:yasemin.rees@gmail.com">yasemin.rees@gmail.com</a><br>
+<a href="https://www.linkedin.com/in/yasemin-rees-4674b7159/" target="_blank" rel="noopener">LinkedIn</a><br>
+<a href="https://soundcloud.com/violetvoodoo" target="_blank" rel="noopener">SoundCloud</a>
+`;
+
+/* ------------------------------------------------------------------ */
+const main = document.getElementById('main');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const plain = h => String(h || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+
+// the one line in the left rail — edit it here
+const RAIL = 'Yasemin Rees is a data scientist and musician based out of NYC.';
+document.getElementById('railbio').textContent = RAIL.replace(/^Yasemin Rees\s*/, '');
+
+// hidden:true keeps a project in the data (its #w/<slug> page still works) but off the front page
+const SHOWN = PROJECTS.filter(p => !p.hidden);
+
+document.getElementById('toc').innerHTML = SHOWN.map((p, i) => {
+  const href = (essaysFor(p) || p.listCover) ? `#w/${esc(p.slug)}` : `#p-${esc(p.slug)}`;
+  return `<li><span class="n">${i + 1}.</span><a href="${href}">${esc(p.title)}</a></li>`;
+}).join('');
+
+function mediaFor(p, full){
+  // clip: a short silent loop that stands in for the cover image
+  if(!full && p.clip)
+    return `<figure class="m"><video class="clip" src="${esc(p.clip)}" autoplay muted loop
+      playsinline preload="metadata"></video></figure>`;
+  if(!full && (p.loop||[]).length)
+    return `<figure class="m"><div class="loop">${p.loop.map(src =>
+      `<img src="${esc(src)}" alt="" onerror="this.remove()">`).join('')}</div></figure>`;
+  // listCover: the landing shows only the cover; the write-up page shows everything
+  if(p.listCover && !full) return p.img
+    ? `<figure class="m"><img src="${esc(p.img)}" alt="" onerror="this.parentNode.hidden=true"></figure>` : '';
+  const cover = (p.listCover && p.img)
+    ? `<figure class="m"><img src="${esc(p.img)}" alt="" onerror="this.parentNode.hidden=true"></figure>` : '';
+  if((p.videos||[]).length) return cover + p.videos.map(v => `<figure class="m">
+      <div class="v"><iframe src="https://www.youtube-nocookie.com/embed/${esc(v.id)}"
+        title="${esc(v.label||p.title)}" allowfullscreen
+        allow="accelerometer; clipboard-write; encrypted-media; picture-in-picture"></iframe></div>
+      ${v.label ? `<div class="cap">${esc(v.label)}</div>` : ''}</figure>`).join('');
+  if((p.audio||[]).length) return cover + p.audio.map(a => `<figure class="m">
+      ${a.label ? `<div class="cap" style="margin:0 0 6px">${esc(a.label)}</div>` : ''}
+      <iframe class="sc" title="${esc(a.label||p.title)}" allow="autoplay"
+        src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/${esc(a.id)}&color=%23151515&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=false"></iframe>
+      </figure>`).join('');
+  if(cover) return cover;
+  if(p.img) return `<figure class="m"><img src="${esc(p.img)}" alt=""
+    onerror="this.parentNode.hidden=true"></figure>`;
+  return '';
+}
+
+// every write-up a project has, gathered for the expander
+function essaysFor(p){
+  let out = p.essay || '';
+  for(const it of [...(p.videos||[]), ...(p.audio||[])])
+    if(it.essay) out += (it.label ? `<h3>${esc(it.label)}</h3>` : '') + it.essay;
+  return out;
+}
+
+function landing(){
+  return SHOWN.map(p => {
+    const essay = essaysFor(p);
+    const href = (essay || p.listCover) ? `#w/${esc(p.slug)}` : '';
+    return `<section class="proj" id="p-${esc(p.slug)}">
+      <div>
+        <h2>${href ? `<a href="${href}">${esc(p.title)}</a>` : esc(p.title)} <span class="yr">${p.year}</span></h2>
+        ${p.where ? `<p class="where">${esc(p.where)}</p>` : ''}
+        <p class="desc">${esc(p.body)}</p>
+        ${(p.links||[]).map(l => `<a class="go" href="${esc(l.href)}" target="_blank"
+          rel="noopener">${esc(l.label)} &#8599;</a>`).join('')}
+        ${href ? `<a class="go more" href="${href}">Read more &#8594;</a>` : ''}
+      </div>
+      <div>
+        ${(() => {
+          const cats = (p.media||[]).map(m => esc(m[0].toUpperCase() + m.slice(1))).join(', ');
+          const tools = (p.tools||[]).map(esc).join(', ');
+          const meta = [cats, tools].filter(Boolean).join(' &middot; ');
+          return meta ? `<div class="tags">${meta}</div>` : '';
+        })()}
+        ${href ? `<a class="medialink" href="${href}">${mediaFor(p)}</a>` : mediaFor(p)}
+      </div>
+    </section>`;
+  }).join('');
+}
+
+function piece(p){
+  const audioBlock = (p.audio||[]).map(a => `<div class="audio">
+      ${a.label ? `<div class="acap">${esc(a.label)}</div>` : ''}
+      <iframe title="${esc(a.label||p.title)}" allow="autoplay"
+      src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/${esc(a.id)}&color=%23151515&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=false"></iframe>
+    </div>${a.essay ? `<div class="essay track-essay">${a.essay}</div>` : ''}`).join('');
+  // v.link renders the video as an outbound link instead of an embedded player
+  const vblock = v => {
+    const mmss = n => Math.floor(n/60) + ':' + String(n%60).padStart(2,'0');
+    const player = v.link
+      ? `<p class="vlink"><a class="go" href="https://youtu.be/${esc(v.id)}${v.at ? '?t=' + v.at : ''}"
+          target="_blank" rel="noopener">Watch${v.label ? ' &ldquo;' + esc(v.label) + '&rdquo;' : ''}
+          on YouTube${v.at ? ', from ' + mmss(v.at) : ''} &#8599;</a>${
+          v.atNote ? `<span class="atnote">${esc(v.atNote)}</span>` : ''}</p>`
+      : `<div class="vid${v.nocap ? ' nocap' : ''}"><iframe src="https://www.youtube-nocookie.com/embed/${esc(v.id)}?enablejsapi=1"
+      title="${esc(v.label||p.title)}" allowfullscreen
+      allow="accelerometer; clipboard-write; encrypted-media; picture-in-picture"></iframe></div>
+    ${v.label && !v.nocap ? `<div class="vcap">${esc(v.label)}</div>` : ''}`;
+    const snip = v.snip ? `<div class="snips one wide"><figure class="snip">
+      <video class="seekable" data-src="${esc(v.snip)}" muted loop playsinline preload="none"></video>
+      <div class="transport">
+        <button class="snd" type="button" aria-pressed="false" aria-label="Sound" title="Sound"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="cone" d="M4 9h3.6L12 4.8v14.4L7.6 15H4z"/><path class="wave" d="M15.4 9.3a3.9 3.9 0 0 1 0 5.4"/><path class="wave" d="M18.1 6.7a7.7 7.7 0 0 1 0 10.6"/><path class="slash" d="M15.6 9.6l5.2 4.8M20.8 9.6l-5.2 4.8"/></svg></button>
+        <button class="pp" type="button" data-state="playing" aria-label="Pause"></button>
+        <div class="scrub" tabindex="0" role="slider" aria-label="Seek within the clip"
+          aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="bar"></div><div class="knob"></div></div>
+      </div>
+      ${v.snipCap ? `<figcaption><span>${esc(v.snipCap)}</span></figcaption>` : ''}
+    </figure></div>` : '';
+    return `
+    ${snip}
+    ${player}
+    ${v.essay ? `<div class="essay track-essay">${v.essay}</div>` : ''}`;
+  };
+  // v.collapse + v.part opens a disclosure; later videos with v.collapse and no part join it
+  let vids = '', folded = false;
+  for(const v of (p.videos||[])){
+    if(v.collapse && v.part){
+      if(folded) vids += '</details>';
+      vids += `<details class="fold"><summary>${esc(v.part)}</summary>`
+        + (v.foldNote ? `<p class="foldnote">${esc(v.foldNote)}</p>` : '') + vblock(v);
+      folded = true;
+    } else if(v.collapse && folded){
+      vids += vblock(v);
+    } else {
+      if(folded){ vids += '</details>'; folded = false; }
+      vids += (v.part ? `<h3 class="part">${esc(v.part)}</h3>` : '') + vblock(v);
+    }
+  }
+  if(folded) vids += '</details>';
+  const extra = (p.images||[]).map(src =>
+    `<div class="media"><img src="${esc(src)}" alt="" style="width:100%;display:block"></div>`).join('');
+  // the hero replaces a leading standalone figure of the same image; if that image is
+  // placed somewhere else in the write-up instead, drop the hero rather than repeat it
+  let essayHtml = p.essay || '';
+  let hero = p.img || '';
+  if(hero){
+    const q = hero.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const lead = new RegExp('^\\s*<figure[^>]*>\\s*<img src="' + q + '"[^>]*>\\s*</figure>');
+    const alsoIn = essayHtml + (p.videos||[]).map(v => v.essay||'').join('') +
+      (p.audio||[]).map(a => a.essay||'').join('');
+    if(lead.test(essayHtml)) essayHtml = essayHtml.replace(lead, '');
+    else if(alsoIn.includes(hero)) hero = '';
+  }
+  const rows = [
+    (p.media||[]).length ? ['Role', p.media.map(m => esc(m[0].toUpperCase() + m.slice(1))).join(', ')] : null,
+    (p.tools||[]).length ? ['Tools', p.tools.map(esc).join(', ')] : null,
+    p.where ? ['Context', esc(p.where)] : null,
+  ].filter(Boolean).map(([k, v]) =>
+    `<div class="role"><div class="rk">${k}:</div><div>${v}</div></div>`).join('');
+  return `
+    <div class="detail">
+      ${(p.clip && p.clipHero)
+        ? `<figure class="hero"><video class="clip" src="${esc(p.clip)}" autoplay muted loop
+            playsinline preload="metadata"></video></figure>`
+        : (hero ? `<figure class="hero"><img src="${esc(hero)}" alt=""
+        onerror="this.parentNode.hidden=true"></figure>` : '')}
+      <div class="yearline">${p.year}</div>
+      <div class="phead">
+        <div class="pmeta">
+          <h1>${esc(p.title)}</h1>
+          ${rows}
+          ${(p.links||[]).length ? `<div class="links">${p.links.map(l =>
+            `<a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)} &#8599;</a>`).join(' &nbsp;&middot;&nbsp; ')}</div>` : ''}
+        </div>
+        <div class="pdesc">${esc(p.body)}</div>
+      </div>
+      ${audioBlock}
+      ${essayHtml.trim() ? `<div class="essay">${essayHtml}</div>` : ''}
+      ${vids}
+      ${extra}
+    </div>`;
+}
+
+function about(){
+  const shots = LANDING.map(x => x.yt
+    ? `<div class="v"><iframe src="https://www.youtube-nocookie.com/embed/${esc(x.yt)}"
+        title="${esc(x.title||'Video')}" allowfullscreen
+        allow="accelerometer; clipboard-write; encrypted-media; picture-in-picture"></iframe></div>`
+    : `<figure><img src="${esc(x.src)}" alt="" onerror="this.parentNode.hidden=true"></figure>`).join('');
+  const cv = CV.map(([head, rows]) => `<h3>${esc(head)}</h3>` +
+    rows.map(([y, d, href, part]) => {
+      let body = esc(d);
+      if(href){
+        const k = esc(part || d);
+        const a = href.startsWith('#')
+          ? `<a class="cvlink" href="${esc(href)}">${k}</a>`
+          : `<a class="cvlink" href="${esc(href)}" target="_blank"
+             rel="noopener">${k}&#8239;&#8599;</a>`;
+        body = part && body.includes(k) ? body.replace(k, a) : a;
+      }
+      return `<div class="r"><div class="y">${esc(y)}</div><div>${body}</div></div>`;
+    }).join('')
+  ).join('');
+  return `<div class="about">
+      <div>
+        <figure class="m headshot"><img src="images/headshot.jpg" alt="Yasemin Rees"
+          onerror="this.parentNode.hidden=true"></figure>
+      </div>
+      <div>
+        <div class="bio">${BIO}</div>
+      </div>
+    </div>
+    <div class="cvwrap">
+      <div class="cv">${cv}</div>
+      <div class="details">${CONTACT}</div>
+    </div>
+    <div class="shots">${shots}</div>`;
+}
+
+let navigated = false;   // true once the visitor clicks, not on first load
+let loopTimers = [];
+function startLoops(){
+  loopTimers.forEach(clearInterval); loopTimers = [];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.loop').forEach(el => {
+    const imgs = [...el.querySelectorAll('img')];
+    if(!imgs.length) return;
+    imgs[0].classList.add('on');
+    if(still || imgs.length < 2) return;
+    let i = 0;
+    loopTimers.push(setInterval(() => {
+      imgs[i].classList.remove('on');
+      i = (i + 1) % imgs.length;
+      imgs[i].classList.add('on');
+    }, 2000));
+  });
+}
+
+// the rail highlight: set on click, and faded back out once the project
+// you clicked has scrolled off screen (it never jumps to the next one)
+let railWatch = null;
+
+function watchActive(id){
+  if(railWatch){ railWatch.disconnect(); railWatch = null; }
+  const el = document.getElementById(id);
+  if(!el || !('IntersectionObserver' in window)) return;
+  let seen = false;
+  railWatch = new IntersectionObserver(entries => {
+    const vis = entries[entries.length - 1].isIntersecting;
+    if(vis){ seen = true; return; }
+    if(!seen) return; // wait until it has actually been on screen
+    document.querySelectorAll('.toc a.on').forEach(a => a.classList.remove('on'));
+    railWatch.disconnect(); railWatch = null;
+  }, {threshold: 0});
+  railWatch.observe(el);
+}
+
+// highlight only after a click, or when reading a project's own page
+function markRail(hash, one){
+  const mark = navigated || !!one;
+  document.querySelectorAll('.toc a').forEach(a =>
+    a.classList.toggle('on', mark && (a.getAttribute('href') === '#' + hash ||
+      (!!one && a.getAttribute('href') === '#p-' + one.slug))));
+  if(mark && !one && hash.startsWith('p-')) watchActive(hash);
+  else if(railWatch){ railWatch.disconnect(); railWatch = null; }
+}
+
+// clicking the same rail item again fires no hashchange, so re-mark it here
+document.addEventListener('click', e => {
+  const a = e.target.closest('.toc a');
+  if(!a) return;
+  const h = a.getAttribute('href').slice(1);
+  if(h !== location.hash.slice(1)) return;
+  e.preventDefault();
+  navigated = true;
+  markRail(h, null);
+  const el = document.getElementById(h);
+  if(el) el.scrollIntoView({block:'start'});
+  else window.scrollTo({top:0, behavior:'smooth'});
+});
+
+// wrap essay media in a frame, and expand it in place instead of a new tab
+function frameFigures(){
+  document.querySelectorAll('.essay figure img').forEach(img => {
+    if(img.closest('.frame') || img.closest('.gallery')) return;
+    const a = img.closest('a');
+    if(a){ a.classList.add('frame'); return; }
+    const box = document.createElement('span');
+    box.className = 'frame';
+    img.parentNode.insertBefore(box, img);
+    box.appendChild(img);
+  });
+}
+
+function closeLightbox(instant){
+  const lb = document.querySelector('.lb');
+  LBG = null;
+  if(!lb) return;
+  document.body.style.overflow = '';
+  if(instant || matchMedia('(prefers-reduced-motion: reduce)').matches){ lb.remove(); return; }
+  // shrink back into the thumbnail it came from
+  const img = lb.querySelector('img');
+  const from = lb.dataset.from ? JSON.parse(lb.dataset.from) : null;
+  if(img && from){
+    const r = img.getBoundingClientRect();
+    if(r.width){
+      const k = from[2] / r.width;
+      img.style.transform = 'translate(' + (from[0] - r.left) + 'px,' +
+        (from[1] - r.top) + 'px) scale(' + k + ')';
+    }
+  }
+  lb.classList.remove('on');
+  lb.addEventListener('transitionend', () => lb.remove(), {once:true});
+  setTimeout(() => { if(lb.isConnected) lb.remove(); }, 700);
+  LBG = null;
+}
+
+// Structure and Transitions are two separate galleries — arrowing stays inside the one
+// you opened from. Each runs in the order it happens in the piece.
+let LBG = null;
+function tlShots(shot){
+  const out = [];
+  if(shot.closest('.chain')){
+    const names = [...document.querySelectorAll('.chain .name')].map(n => n.textContent.trim());
+    [...document.querySelectorAll('.chain .step')].forEach((st, k) =>
+      st.querySelectorAll('img').forEach(i =>
+        out.push({img:i, cap:(names[k] || '') + ' \u2192 ' + (names[k + 1] || '')})));
+    return out;
+  }
+  document.querySelectorAll('.tl .card').forEach(c => {
+    const h = c.querySelector('h4'), w = c.querySelector('.when');
+    const where = (h ? h.textContent.trim() : '') + (w ? ' \u00b7 ' + w.textContent.trim() : '');
+    c.querySelectorAll('img').forEach(i => out.push({img:i, cap:where}));
+  });
+  return out;
+}
+function lbFit(img, animate){
+  const nw = img.naturalWidth, nh = img.naturalHeight;
+  if(!nw) return;
+  const k = Math.min(innerWidth * 0.94 / nw, innerHeight * 0.90 / nh, 1.5);
+  const w = Math.round(nw * k), h = Math.round(nh * k);
+  img.style.transition = 'none';
+  img.style.left = Math.round((innerWidth - w) / 2) + 'px';
+  img.style.top = Math.round((innerHeight - h) / 2) + 'px';
+  img.style.width = w + 'px'; img.style.height = h + 'px'; img.style.transform = 'none';
+  void img.offsetWidth;
+  img.style.transition = animate ? 'opacity .18s ease' : '';
+  img.style.opacity = '1';
+}
+function lbGo(d){
+  const lb = document.querySelector('.lb');
+  if(!LBG || !lb) return;
+  LBG.i = (LBG.i + d + LBG.list.length) % LBG.list.length;
+  const it = LBG.list[LBG.i], img = lb.querySelector('img');
+  const r = it.img.getBoundingClientRect();
+  lb.dataset.from = JSON.stringify([r.left, r.top, r.width]);
+  img.style.transition = 'opacity .12s ease';
+  img.style.opacity = '0';
+  const after = () => lbFit(img, true);
+  img.src = it.img.getAttribute('src');
+  if(img.complete && img.naturalWidth) after();
+  else img.addEventListener('load', after, {once:true});
+  const cap = lb.querySelector('.cap'), cnt = lb.querySelector('.count');
+  if(cap) cap.textContent = it.cap;
+  if(cnt) cnt.textContent = (LBG.i + 1) + ' / ' + LBG.list.length;
+}
+
+function openLightbox(thumb, gal){
+  closeLightbox(true);
+  LBG = gal || null;
+  const fig = thumb.closest('figure');
+  const capEl = fig && fig.querySelector('figcaption');
+  let cap = capEl ? capEl.textContent.trim() : '';
+  if(LBG) cap = LBG.list[LBG.i].cap;
+  const from = thumb.getBoundingClientRect();
+
+  const lb = document.createElement('div');
+  lb.className = 'lb';
+  lb.innerHTML = '<span class="x">&times;</span>' +
+    '<img src="' + esc(thumb.getAttribute('src')) + '" alt="">' +
+    (cap ? '<div class="cap">' + esc(cap) + '</div>' : '') +
+    (LBG ? '<div class="count">' + (LBG.i + 1) + ' / ' + LBG.list.length + '</div>' +
+      '<button class="nav prev" type="button" aria-label="Previous still">&lsaquo;</button>' +
+      '<button class="nav next" type="button" aria-label="Next still">&rsaquo;</button>' : '');
+  lb.addEventListener('click', e => {
+    const n = e.target.closest('.nav');
+    if(n){ e.stopPropagation(); lbGo(n.classList.contains('next') ? 1 : -1); return; }
+    closeLightbox();
+  });
+  lb.dataset.from = JSON.stringify([from.left, from.top, from.width]);
+  document.body.appendChild(lb);
+  document.body.style.overflow = 'hidden';
+
+  const img = lb.querySelector('img');
+  const place = () => {
+    const nw = img.naturalWidth || from.width, nh = img.naturalHeight || from.height;
+    const k = Math.min(innerWidth * 0.94 / nw, innerHeight * 0.90 / nh, 1.5);
+    const w = Math.round(nw * k), h = Math.round(nh * k);
+    const x = Math.round((innerWidth - w) / 2), y = Math.round((innerHeight - h) / 2);
+    img.style.left = x + 'px'; img.style.top = y + 'px';
+    img.style.width = w + 'px'; img.style.height = h + 'px';
+    img.style.transition = 'none';
+    img.style.transform = 'translate(' + (from.left - x) + 'px,' + (from.top - y) +
+      'px) scale(' + (from.width / w) + ')';
+    void img.offsetWidth;                       // commit the start frame
+    requestAnimationFrame(() => {
+      img.style.transition = '';
+      img.style.transform = 'none';
+      lb.classList.add('on');
+    });
+  };
+  if(img.complete && img.naturalWidth) place();
+  else img.addEventListener('load', place, {once:true});
+}
+
+document.addEventListener('click', e => {
+  const shot = e.target.closest('.tl figure img, .chain figure img');
+  if(shot){
+    e.preventDefault();
+    const list = tlShots(shot);
+    const i = list.findIndex(x => x.img === shot);
+    openLightbox(shot, i < 0 ? null : {list, i});
+    return;
+  }
+  const img = e.target.closest('.frame img, .gallery figure img');
+  if(!img || img.closest('.refs')) return;      // reference stills link out to the film
+  e.preventDefault();
+  openLightbox(img);
+});
+
+addEventListener('keydown', e => {
+  if(e.key === 'Escape'){ closeLightbox(); return; }
+  if(!document.querySelector('.lb') || !LBG) return;
+  if(e.key === 'ArrowRight'){ e.preventDefault(); lbGo(1); }
+  else if(e.key === 'ArrowLeft'){ e.preventDefault(); lbGo(-1); }
+});
+
+function render(){
+  const hash = location.hash.replace(/^#/, '');
+  const isAbout = hash === 'about' || hash === '/about';
+  const one = hash.startsWith('w/') ? PROJECTS.find(p => p.slug === hash.slice(2)) : null;
+  closeLightbox(true);
+  main.innerHTML = one ? piece(one) : (isAbout ? about() : landing());
+  startLoops();
+  startSnips();
+  lnInit();
+  frameFigures();
+  markRail(hash, one);
+  if(!one && !isAbout && hash.startsWith('p-')){
+    const el = document.getElementById(hash);
+    if(el) setTimeout(() => el.scrollIntoView({block:'start'}), 0);
+  } else {
+    window.scrollTo(0, 0);
+  }
+}
+
+// snippets fetch and play only while on screen, so the page doesn't load six clips at once
+let snipObs;
+function startSnips(){
+  const vids = main.querySelectorAll('video[data-src]');
+  if(snipObs) snipObs.disconnect();
+  if(!vids.length) return;
+  snipObs = new IntersectionObserver(entries => {
+    for(const en of entries){
+      const v = en.target;
+      if(en.isIntersecting){
+        if(!v.src) v.src = v.dataset.src;
+        // a clip the reader paused by hand stays paused when it scrolls back
+        if(v.dataset.held !== '1') v.play().catch(() => {});
+      } else v.pause();
+    }
+  }, {rootMargin:'300px 0px'});
+  vids.forEach(v => {
+    snipObs.observe(v);
+    const sc = v.closest('.snip').querySelector('.scrub');
+    if(sc){
+      v.addEventListener('timeupdate', () => paintScrub(sc, v));
+      v.addEventListener('loadedmetadata', () => paintScrub(sc, v));
+    }
+    const pp = v.closest('.snip').querySelector('.pp');
+    if(pp){
+      const sync = () => {
+        pp.dataset.state = v.paused ? 'paused' : 'playing';
+        pp.setAttribute('aria-label', v.paused ? 'Play' : 'Pause');
+      };
+      v.addEventListener('play', sync);
+      v.addEventListener('pause', sync);
+      sync();
+    }
+  });
+}
+
+// scrub bar: click or drag anywhere on it to move through the clip
+function paintScrub(sc, v){
+  const k = v.duration ? v.currentTime / v.duration : 0;
+  const pct = (k * 100) + '%';
+  sc.querySelector('.bar').style.width = pct;
+  sc.querySelector('.knob').style.left = pct;
+  sc.setAttribute('aria-valuenow', Math.round(k * 100));
+}
+function seekScrub(sc, clientX){
+  const v = sc.closest('.snip').querySelector('video');
+  if(!v.src) v.src = v.dataset.src;
+  const r = sc.getBoundingClientRect();
+  const k = Math.min(1, Math.max(0, (clientX - r.left) / r.width));
+  if(v.duration) v.currentTime = k * v.duration;
+  paintScrub(sc, v);
+}
+document.addEventListener('pointerdown', e => {
+  const sc = e.target.closest('.snip .scrub');
+  if(!sc) return;
+  e.preventDefault();
+  sc.focus();
+  try{ sc.setPointerCapture(e.pointerId); }catch(err){}
+  sc.dataset.drag = '1';
+  seekScrub(sc, e.clientX);
+});
+document.addEventListener('pointermove', e => {
+  const sc = e.target.closest('.snip .scrub');
+  if(sc && sc.dataset.drag === '1') seekScrub(sc, e.clientX);
+});
+document.addEventListener('pointerup', e => {
+  const sc = e.target.closest('.snip .scrub');
+  if(sc) delete sc.dataset.drag;
+});
+document.addEventListener('keydown', e => {
+  const sc = e.target.closest && e.target.closest('.snip .scrub');
+  if(!sc) return;
+  const v = sc.closest('.snip').querySelector('video');
+  const step = e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0;
+  if(step){ e.preventDefault(); if(!v.src) v.src = v.dataset.src;
+    v.currentTime = Math.min(v.duration || 0, Math.max(0, v.currentTime + step)); }
+  else if(e.key === 'Home'){ e.preventDefault(); v.currentTime = 0; }
+  else if(e.key === 'End' && v.duration){ e.preventDefault(); v.currentTime = v.duration - 0.1; }
+  else return;
+  paintScrub(sc, v);
+});
+
+// clicking a seekable clip, or its play/pause button, stops and starts it
+document.addEventListener('click', e => {
+  const b = e.target.closest('.snip .pp');
+  const v = b ? b.closest('.snip').querySelector('video') : e.target.closest('.snip video.seekable');
+  if(!v) return;
+  if(!v.src) v.src = v.dataset.src;
+  if(v.paused){ v.dataset.held = '0'; v.play().catch(() => {}); }
+  else { v.dataset.held = '1'; v.pause(); }
+});
+
+// timeline <-> commentary: hovering or picking either one lights the pair
+// "My line through it": the timeline is a tab strip — one section shows at a time
+function lnShow(n, focus){
+  document.querySelectorAll('.tline .seg').forEach(b => {
+    const on = b.dataset.ln === n;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+    b.tabIndex = on ? 0 : -1;
+    if(on && focus) b.focus();
+  });
+  document.querySelectorAll('.lnsec').forEach(sec => {
+    const on = sec.dataset.ln === n;
+    if(on && sec.hidden){ sec.hidden = false; sec.style.animation = 'none'; void sec.offsetWidth; sec.style.animation = ''; }
+    else sec.hidden = !on;
+  });
+}
+// Structure timeline (Speaking Terms): the bar and the cards light each other up,
+// and either one starts the video at that point
+function tlLit(k){
+  document.querySelectorAll('.tl .seg, .tl .card').forEach(e =>
+    e.classList.toggle('lit', k !== null && e.dataset.s === k));
+}
+function tlSeek(v, t){
+  const f = document.querySelector(`iframe[src*="${v}"]`);
+  if(!f) return;
+  f.contentWindow.postMessage(JSON.stringify({event:'command', func:'seekTo',
+    args:[Number(t), true]}), '*');
+  f.contentWindow.postMessage(JSON.stringify({event:'command', func:'playVideo', args:[]}), '*');
+  f.scrollIntoView({behavior:'smooth', block:'center'});
+}
+document.addEventListener('pointerover', e => {
+  const t = e.target.closest && e.target.closest('.tl .seg, .tl .card');
+  tlLit(t ? t.dataset.s : null);
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('.tl .seg, .tl .jump');
+  if(!b) return;
+  const host = b.classList.contains('jump') ? b : b;
+  tlSeek(host.dataset.v, host.dataset.t);
+});
+
+function lnInit(){
+  const first = document.querySelector('.tline .seg');
+  if(first) lnShow(first.dataset.ln);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('.tline .seg');
+  if(b) lnShow(b.dataset.ln);
+});
+document.addEventListener('keydown', e => {
+  const b = e.target.closest && e.target.closest('.tline .seg');
+  if(!b) return;
+  const segs = [...b.parentNode.querySelectorAll('.seg')], i = segs.indexOf(b);
+  let j = -1;
+  if(e.key === 'ArrowRight' || e.key === 'ArrowDown') j = (i + 1) % segs.length;
+  else if(e.key === 'ArrowLeft' || e.key === 'ArrowUp') j = (i - 1 + segs.length) % segs.length;
+  else if(e.key === 'Home') j = 0;
+  else if(e.key === 'End') j = segs.length - 1;
+  if(j < 0) return;
+  e.preventDefault();
+  lnShow(segs[j].dataset.ln, true);
+});
+
+// one snippet can be unmuted at a time
+document.addEventListener('click', e => {
+  const b = e.target.closest('button.snd');
+  if(!b) return;
+  const v = b.closest('.snip').querySelector('video');
+  const turningOn = v.muted;
+  document.querySelectorAll('.snip video').forEach(o => { o.muted = true; });
+  document.querySelectorAll('button.snd').forEach(o => o.setAttribute('aria-pressed', 'false'));
+  if(turningOn){
+    if(!v.src) v.src = v.dataset.src;
+    v.muted = false;
+    v.dataset.held = '0';
+    v.play().catch(() => {});
+    b.setAttribute('aria-pressed', 'true');
+  }
+});
+
+// timestamps inside the Speaking Terms write-up seek its player
+document.addEventListener('click', e => {
+  const t = e.target.closest('a.ts');
+  if(!t) return;
+  e.preventDefault();
+  const f = document.querySelector(`iframe[src*="${t.dataset.v}"]`);
+  if(!f) return;
+  f.contentWindow.postMessage(JSON.stringify({event:'command', func:'seekTo',
+    args:[Number(t.dataset.t), true]}), '*');
+  f.contentWindow.postMessage(JSON.stringify({event:'command', func:'playVideo', args:[]}), '*');
+  f.scrollIntoView({behavior:'smooth', block:'center'});
+});
+
+addEventListener('hashchange', () => { navigated = true; render(); });
+render();
+</script>
+
+</body>
+</html>

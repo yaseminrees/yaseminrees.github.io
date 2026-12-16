@@ -422,7 +422,9 @@ a.ts:hover{border-bottom-color:var(--ink)}
 .essay .row{grid-template-columns:1.25fr 1fr;gap:28px}
 .essay .gallery{column-gap:14px}
 @media (max-width:860px){
-  .page{grid-template-columns:1fr;row-gap:26px;padding:18px}
+  /* minmax(0,...) not 1fr: a bare 1fr track cannot shrink below its content's
+     min-content width, which pushed the column past the viewport on narrow screens */
+  .page{grid-template-columns:minmax(0,1fr);row-gap:26px;padding:18px}
   .rail{position:static}
   .rail-inner{max-width:none}
   .proj,.about{grid-template-columns:1fr;row-gap:14px;margin-bottom:56px}
